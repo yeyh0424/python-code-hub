@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0b0e14" />
+  <meta name="application-name" content="Zzurvanaes" />
+  <meta name="description" data-i18n-content="meta.library.description" content="浏览 Zzurvanaes 公开 Python 代码库与官方精选，按标题、作者或简介搜索，查看可直接复制和运行的代码片段。" />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://zzurvanaes.info/library" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Zzurvanaes" />
+  <meta property="og:title" data-i18n-content="meta.library.title" content="代码库 · Zzurvanaes" />
+  <meta property="og:description" data-i18n-content="meta.library.description" content="浏览 Zzurvanaes 公开 Python 代码库与官方精选，按标题、作者或简介搜索，查看可直接复制和运行的代码片段。" />
+  <meta property="og:url" content="https://zzurvanaes.info/library" />
+  <meta property="og:locale" data-i18n-content="meta.ogLocale" content="zh_CN" />
+  <meta property="og:locale:alternate" data-i18n-content="meta.ogLocaleAlt" content="zh_TW" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" data-i18n-content="meta.library.title" content="代码库 · Zzurvanaes" />
+  <meta name="twitter:description" data-i18n-content="meta.library.description" content="浏览 Zzurvanaes 公开 Python 代码库与官方精选，按标题、作者或简介搜索，查看可直接复制和运行的代码片段。" />
+  <title data-i18n="meta.library.title">代码库 · Zzurvanaes</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e14'/%3E%3Ctext x='32' y='43' font-family='Consolas,monospace' font-size='28' font-weight='700' text-anchor='middle' fill='%234cc2ff'%3EZz%3C/text%3E%3C/svg%3E" />
+  <script src="/static/js/theme.js?v=20261126-round13"></script>
+  <link rel="stylesheet" href="/static/css/style.css?v=20261126-round13" />
+</head>
+<body class="page-body">
+  <a class="skip-link" href="#main-content" data-i18n="a11y.skip">跳到主要内容</a>
+  <header class="topbar">
+    <a class="brand" href="/" title="返回编辑器" data-i18n-title="nav.backToEditor">
+      <div class="logo">Zz</div>
+      <div class="brand-text">
+        <h1>Zzurvanaes</h1>
+        <p data-i18n="brand.subtitle">Python 代码发布 · 在线运行</p>
+      </div>
+    </a>
+    <nav class="topnav">
+      <a class="nav-link" href="/" data-i18n="nav.editor">编辑器</a>
+      <a class="nav-link active" href="/library" aria-current="page" data-i18n="nav.library">代码库</a>
+      <button class="theme-toggle" type="button" data-theme-toggle data-i18n-title="theme.toLight" data-i18n-aria-label="theme.toggle" aria-label="切换主题" title="切换为浅色主题" aria-pressed="false">
+        <span class="theme-icon theme-icon-sun" aria-hidden="true">☀</span>
+        <span class="theme-icon theme-icon-moon" aria-hidden="true">☾</span>
+      </button>
+      <div class="lang-switch" role="group" data-i18n-aria-label="lang.group" aria-label="语言">
+        <button class="lang-option" type="button" data-lang="zh-CN" aria-pressed="false" title="切换为中文" data-i18n-title="lang.zhTitle">中</button>
+        <button class="lang-option" type="button" data-lang="zh-TW" aria-pressed="false" title="切换为繁体中文" data-i18n-title="lang.zhTWTitle">繁</button>
+        <button class="lang-option" type="button" data-lang="ja" aria-pressed="false" title="切换为日语" data-i18n-title="lang.jaTitle">日</button>
+        <button class="lang-option" type="button" data-lang="es" aria-pressed="false" title="切换为西班牙语" data-i18n-title="lang.esTitle">ES</button>
+        <button class="lang-option" type="button" data-lang="en" aria-pressed="false" title="切换为英文" data-i18n-title="lang.enTitle">EN</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-main" tabindex="-1">
+    <section class="page-hero">
+      <p class="eyebrow">PUBLIC SNIPPETS</p>
+      <h2 data-i18n="library.title">公开 Python 代码库</h2>
+      <p class="hero-desc" data-i18n="library.desc">浏览社区分享与官方精选的 Python 代码，按标题、作者、简介或标签搜索。</p>
+      <form id="search-form" class="search-bar" role="search">
+        <input
+          id="search-input"
+          type="search"
+          name="q"
+          maxlength="100"
+          data-i18n-placeholder="library.searchPlaceholder"
+          placeholder="搜索标题或作者…"
+          autocomplete="off"
+          data-i18n-aria-label="library.searchAria"
+          aria-label="搜索公开代码"
+        />
+        <button class="btn primary" type="submit" data-i18n="library.searchButton">搜索</button>
+      </form>
+      <div class="library-controls">
+        <label class="sort-picker">
+          <span data-i18n="library.sortLabel">排序</span>
+          <select id="sort-select" data-i18n-aria-label="library.sortAria" aria-label="公开代码排序方式">
+            <option value="newest" data-i18n="library.sortNewest">最新更新</option>
+            <option value="popular" data-i18n="library.sortPopular">最热门</option>
+            <option value="viewed" data-i18n="library.sortViewed">浏览最多</option>
+            <option value="copied" data-i18n="library.sortCopied">复制最多</option>
+          </select>
+        </label>
+        <div class="tag-filter-row">
+          <span class="filter-label" data-i18n="library.tagFilterLabel">标签</span>
+          <div id="tag-filter" class="tag-filter" role="group" data-i18n-aria-label="library.tagFilterAria" aria-label="按标签筛选" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="library-results" aria-live="polite">
+      <div class="results-head">
+        <span id="library-count" class="results-count">加载中…</span>
+        <a class="btn ghost" href="/" data-i18n="library.write">＋ 写代码</a>
+      </div>
+      <div id="snippet-grid" class="snippet-grid"></div>
+      <nav id="library-pager" class="pager" hidden data-i18n-aria-label="library.pagerAria" aria-label="分页">
+        <button id="page-prev" class="btn ghost" type="button" data-i18n="library.prev">上一页</button>
+        <span id="page-info" class="page-info"></span>
+        <button id="page-next" class="btn ghost" type="button" data-i18n="library.next">下一页</button>
+      </nav>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-i18n="library.footer">Zzurvanaes Code · 代码在浏览器内运行</footer>
+
+  <noscript>This website requires JavaScript to browse the code library. 本网站需要启用 JavaScript 才能浏览代码库。</noscript>
+
+  <script src="/static/js/i18n.js?v=20261126-round13"></script>
+  <script src="/static/js/api.js?v=20261126-round13"></script>
+  <script src="/static/js/snippet-cards.js?v=20261126-round13"></script>
+  <script src="/static/js/library.js?v=20261126-round13"></script>
+  <script src="/static/js/feedback.js?v=20261126-round13"></script>
+</body>
+</html>

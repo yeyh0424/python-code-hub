@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0b0e14" />
+  <meta name="application-name" content="Zzurvanaes" />
+  <meta name="description" content="__PAGE_DESCRIPTION__" />
+  <meta name="robots" content="__PAGE_ROBOTS__" />
+  <link rel="canonical" href="__CANONICAL_URL__" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Zzurvanaes" />
+  <meta property="og:title" content="__OG_TITLE__" />
+  <meta property="og:description" content="__PAGE_DESCRIPTION__" />
+  <meta property="og:url" content="__CANONICAL_URL__" />
+  <meta property="og:locale" data-i18n-content="meta.ogLocale" content="zh_CN" />
+  <meta property="og:locale:alternate" data-i18n-content="meta.ogLocaleAlt" content="zh_TW" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="__OG_TITLE__" />
+  <meta name="twitter:description" content="__PAGE_DESCRIPTION__" />
+  <title>__PAGE_TITLE__</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e14'/%3E%3Ctext x='32' y='43' font-family='Consolas,monospace' font-size='28' font-weight='700' text-anchor='middle' fill='%234cc2ff'%3EZz%3C/text%3E%3C/svg%3E" />
+  <script src="/static/js/theme.js?v=20261126-round13"></script>
+  <link rel="stylesheet" href="/static/css/style.css?v=20261126-round13" />
+</head>
+<body class="page-body">
+  <a class="skip-link" href="#main-content" data-i18n="a11y.skip">跳到主要内容</a>
+  <header class="topbar">
+    <a class="brand" href="/" title="返回编辑器" data-i18n-title="nav.backToEditor">
+      <div class="logo">Zz</div>
+      <div class="brand-text">
+        <h1>Zzurvanaes</h1>
+        <p data-i18n="brand.subtitle">Python 代码发布 · 在线运行</p>
+      </div>
+    </a>
+    <nav class="topnav">
+      <a class="nav-link" href="/" data-i18n="nav.editor">编辑器</a>
+      <a class="nav-link active" href="/library" aria-current="location" data-i18n="nav.library">代码库</a>
+      <button class="theme-toggle" type="button" data-theme-toggle data-i18n-title="theme.toLight" data-i18n-aria-label="theme.toggle" aria-label="切换主题" title="切换为浅色主题" aria-pressed="false">
+        <span class="theme-icon theme-icon-sun" aria-hidden="true">☀</span>
+        <span class="theme-icon theme-icon-moon" aria-hidden="true">☾</span>
+      </button>
+      <div class="lang-switch" role="group" data-i18n-aria-label="lang.group" aria-label="语言">
+        <button class="lang-option" type="button" data-lang="zh-CN" aria-pressed="false" title="切换为中文" data-i18n-title="lang.zhTitle">中</button>
+        <button class="lang-option" type="button" data-lang="zh-TW" aria-pressed="false" title="切换为繁体中文" data-i18n-title="lang.zhTWTitle">繁</button>
+        <button class="lang-option" type="button" data-lang="ja" aria-pressed="false" title="切换为日语" data-i18n-title="lang.jaTitle">日</button>
+        <button class="lang-option" type="button" data-lang="es" aria-pressed="false" title="切换为西班牙语" data-i18n-title="lang.esTitle">ES</button>
+        <button class="lang-option" type="button" data-lang="en" aria-pressed="false" title="切换为英文" data-i18n-title="lang.enTitle">EN</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-main view-main" tabindex="-1">
+    <div id="view-state" class="empty-state" data-i18n="view.loading">加载中…</div>
+
+    <article id="snippet-view" hidden>
+      <header class="view-head">
+        <div class="view-title-wrap">
+          <span class="eyebrow">PUBLIC SNIPPET</span>
+          <div class="view-title-line">
+            <h2 id="view-title"></h2>
+            <span id="view-official-badge" class="badge official" hidden>官方精选</span>
+          </div>
+          <p id="view-description" class="view-description" hidden></p>
+          <p id="view-meta" class="view-meta"></p>
+          <p id="view-fork-source" class="view-fork-source" hidden></p>
+          <p id="view-stats" class="view-stats"></p>
+          <div id="view-tags" class="view-tags" role="list" data-i18n-aria-label="view.tagsAria" aria-label="代码标签" hidden></div>
+        </div>
+        <div class="view-actions">
+          <button id="btn-favorite" class="btn ghost favorite-btn" type="button" aria-pressed="false" data-i18n-title="view.favoriteTitle" title="收藏这段代码">
+            <span id="favorite-icon" aria-hidden="true">☆</span>
+            <span id="favorite-label" data-i18n="view.favorite">收藏</span>
+            <span id="favorite-count" class="favorite-count">0</span>
+          </button>
+          <button id="btn-fork" class="btn ghost fork-btn" type="button" data-i18n-title="view.forkTitle" title="复制到我的代码">
+            <span aria-hidden="true">⑂</span>
+            <span id="fork-label" data-i18n="view.fork">Fork 代码</span>
+          </button>
+          <button id="btn-copy-link" class="btn ghost" type="button" data-i18n="view.copyLink">复制链接</button>
+          <button id="btn-copy-code" class="btn primary" type="button" data-i18n="view.copyCode">复制代码</button>
+        </div>
+      </header>
+
+      <section class="code-panel" data-i18n-aria-label="view.codeAria" aria-label="代码内容">
+        <div class="code-panel-head">
+          <span>main.py</span>
+          <div class="code-panel-head-right">
+            <span id="view-length"></span>
+            <button id="btn-font" class="btn ghost mini" type="button" data-codefont-open data-i18n="font.button" data-i18n-title="font.openTitle" title="调整代码字体">字体</button>
+          </div>
+        </div>
+        <pre id="view-code" class="code-block"></pre>
+      </section>
+
+      <section class="comments-panel" aria-labelledby="comments-title">
+        <div class="comments-head">
+          <h3 id="comments-title" data-i18n="comments.title">评论</h3>
+          <span id="comments-count" class="comments-count" aria-live="polite"></span>
+        </div>
+        <div id="comments-login" class="comments-login" hidden>
+          <p data-i18n="comments.loginPrompt">登录后即可发表评论。</p>
+          <a id="comments-login-link" class="btn ghost mini" href="/?login=1" data-i18n="comments.login">去登录</a>
+        </div>
+        <form id="comment-form" class="comment-form" hidden novalidate>
+          <label class="sr-only" for="comment-body" data-i18n="comments.label">评论内容</label>
+          <textarea id="comment-body" maxlength="1000" rows="3" required data-i18n-placeholder="comments.placeholder" placeholder="友善交流，最多 1000 字…"></textarea>
+          <div class="comment-form-foot">
+            <span id="comment-counter" class="comment-counter" aria-live="polite">0 / 1000</span>
+            <button id="comment-submit" class="btn primary mini" type="submit" data-i18n="comments.submit">发表评论</button>
+          </div>
+          <p id="comment-error" class="form-error" hidden></p>
+        </form>
+        <div id="comments-list" class="comments-list" aria-live="polite"></div>
+      </section>
+
+      <aside class="view-foot">
+        <p>
+          <span data-i18n="view.footText">代码由作者公开分享。想修改或运行？</span>
+          <a href="/" data-i18n="view.footLink">在编辑器中粘贴运行</a>
+        </p>
+        <a class="btn ghost" href="/library" data-i18n="view.back">返回代码库</a>
+      </aside>
+    </article>
+  </main>
+
+  <footer class="site-footer">Zzurvanaes Code · zzurvanaes.info</footer>
+
+  <dialog id="font-dialog" class="dialog" aria-labelledby="font-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 id="font-dialog-title" data-i18n="font.title">代码字体</h2>
+        <button type="button" class="icon-btn" data-close="font-dialog" data-i18n-aria-label="action.close" aria-label="关闭">✕</button>
+      </div>
+      <label class="field font-size-field">
+        <span><span data-i18n="font.sizeLabel">字号</span> · <output id="font-size-value" for="font-size">14 px</output></span>
+        <input id="font-size" type="range" min="12" max="22" step="1" value="14" />
+      </label>
+      <label class="field">
+        <span data-i18n="font.familyLabel">字体族</span>
+        <select id="font-family">
+          <option value="system" data-i18n="font.familySystem">系统等宽</option>
+          <option value="consolas" data-i18n="font.familyConsolas">Consolas</option>
+          <option value="cascadia" data-i18n="font.familyCascadia">Cascadia Code</option>
+          <option value="courier" data-i18n="font.familyCourier">Courier New</option>
+          <option value="firacode" data-i18n="font.familyFira">Fira Code</option>
+          <option value="jetbrains" data-i18n="font.familyJetBrains">JetBrains Mono</option>
+          <option value="source" data-i18n="font.familySource">Source Code Pro</option>
+          <option value="ibm" data-i18n="font.familyIbm">IBM Plex Mono</option>
+          <option value="ubuntu" data-i18n="font.familyUbuntu">Ubuntu Mono</option>
+          <option value="menlo" data-i18n="font.familyMenlo">Menlo</option>
+          <option value="monaco" data-i18n="font.familyMonaco">Monaco</option>
+          <option value="noto" data-i18n="font.familyNoto">Noto Sans Mono CJK</option>
+          <option value="sarasa" data-i18n="font.familySarasa">Sarasa Mono SC</option>
+          <option value="dejavu" data-i18n="font.familyDejaVu">DejaVu Sans Mono</option>
+          <option value="hack" data-i18n="font.familyHack">Hack</option>
+          <option value="inconsolata" data-i18n="font.familyInconsolata">Inconsolata</option>
+          <option value="roboto" data-i18n="font.familyRoboto">Roboto Mono</option>
+          <option value="space" data-i18n="font.familySpace">Space Mono</option>
+          <option value="overpass" data-i18n="font.familyOverpass">Overpass Mono</option>
+          <option value="redhat" data-i18n="font.familyRedHat">Red Hat Mono</option>
+          <option value="victor" data-i18n="font.familyVictor">Victor Mono</option>
+          <option value="anonymous" data-i18n="font.familyAnonymous">Anonymous Pro</option>
+          <option value="iosevka" data-i18n="font.familyIosevka">Iosevka</option>
+          <option value="intel" data-i18n="font.familyIntel">Intel One Mono</option>
+          <option value="custom" data-i18n="font.familyCustom">自定义字体…</option>
+        </select>
+      </label>
+      <label id="font-custom-field" class="field" hidden>
+        <span data-i18n="font.customLabel">自定义字体</span>
+        <input id="font-custom" type="text" maxlength="120" autocomplete="off" spellcheck="false" data-i18n-placeholder="font.customPlaceholder" placeholder="例如 Fira Code 或 &quot;My Font&quot;, monospace" />
+        <small class="form-hint" data-i18n="font.customHint">输入本机已安装的字体名称；多个字体可用逗号分隔，后面的作为回退。</small>
+      </label>
+      <div class="font-preview-block">
+        <span class="font-preview-label" data-i18n="font.previewLabel">预览</span>
+        <pre id="font-preview" class="font-preview" aria-hidden="true"></pre>
+      </div>
+      <p class="form-hint" data-i18n="font.hint">只调整代码编辑器和分享页代码的显示；部分字体需先在本机安装，未安装时会自动回退。</p>
+      <div class="dialog-actions">
+        <button id="font-reset" class="btn ghost" type="button" data-i18n="font.reset">恢复默认</button>
+        <button type="button" class="btn primary" data-close="font-dialog" data-i18n="font.done">完成</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <noscript>This website requires JavaScript to view shared snippets. 本网站需要启用 JavaScript 才能查看分享的代码。</noscript>
+
+  <script src="/static/js/i18n.js?v=20261126-round13"></script>
+  <script src="/static/js/api.js?v=20261126-round13"></script>
+  <script src="/static/js/codefont.js?v=20261126-round13"></script>
+  <script src="/static/js/view.js?v=20261126-round13"></script>
+  <script src="/static/js/feedback.js?v=20261126-round13"></script>
+</body>
+</html>

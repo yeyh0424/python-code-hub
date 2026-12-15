@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0b0e14" />
+  <meta name="application-name" content="Zzurvanaes" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="description" content="Zzurvanaes 管理后台" />
+  <title data-i18n="admin.meta.title">管理后台 · Zzurvanaes</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e14'/%3E%3Ctext x='32' y='43' font-family='Consolas,monospace' font-size='28' font-weight='700' text-anchor='middle' fill='%234cc2ff'%3EZz%3C/text%3E%3C/svg%3E" />
+  <script src="/static/js/theme.js?v=20261126-round13"></script>
+  <link rel="stylesheet" href="/static/css/style.css?v=20261126-round13" />
+</head>
+<body class="page-body admin-body">
+  <a class="skip-link" href="#admin-content" data-i18n="a11y.skip">跳到主要内容</a>
+  <header class="topbar">
+    <a class="brand" href="/" title="返回编辑器" data-i18n-title="nav.backToEditor">
+      <div class="logo">Zz</div>
+      <div class="brand-text">
+        <h1>Zzurvanaes</h1>
+        <p data-i18n="brand.subtitle">Python 代码发布 · 在线运行</p>
+      </div>
+    </a>
+    <nav class="topnav">
+      <a class="nav-link" href="/" data-i18n="nav.editor">编辑器</a>
+      <a class="nav-link" href="/library" data-i18n="nav.library">代码库</a>
+      <button class="theme-toggle" type="button" data-theme-toggle data-i18n-title="theme.toLight" data-i18n-aria-label="theme.toggle" aria-label="切换主题" title="切换为浅色主题" aria-pressed="false">
+        <span class="theme-icon theme-icon-sun" aria-hidden="true">☀</span>
+        <span class="theme-icon theme-icon-moon" aria-hidden="true">☾</span>
+      </button>
+      <div class="lang-switch" role="group" data-i18n-aria-label="lang.group" aria-label="语言">
+        <button class="lang-option" type="button" data-lang="zh-CN" aria-pressed="false" title="切换为中文" data-i18n-title="lang.zhTitle">中</button>
+        <button class="lang-option" type="button" data-lang="zh-TW" aria-pressed="false" title="切换为繁体中文" data-i18n-title="lang.zhTWTitle">繁</button>
+        <button class="lang-option" type="button" data-lang="ja" aria-pressed="false" title="切换为日语" data-i18n-title="lang.jaTitle">日</button>
+        <button class="lang-option" type="button" data-lang="es" aria-pressed="false" title="切换为西班牙语" data-i18n-title="lang.esTitle">ES</button>
+        <button class="lang-option" type="button" data-lang="en" aria-pressed="false" title="切换为英文" data-i18n-title="lang.enTitle">EN</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="admin-content" class="page-main admin-main" tabindex="-1">
+    <section class="page-hero admin-hero">
+      <div>
+        <p class="eyebrow">ADMIN CONSOLE</p>
+        <h2 data-i18n="admin.title">管理后台</h2>
+        <p class="hero-desc" data-i18n="admin.desc">管理注册账号、公开内容与数据库备份。敏感操作需要再次输入管理员密码。</p>
+        <p class="admin-signed-in" id="admin-signed-in"></p>
+      </div>
+      <div class="admin-hero-actions">
+        <button id="admin-refresh" class="btn ghost" type="button" data-i18n="admin.refresh">刷新</button>
+        <a class="btn ghost" href="/" data-i18n="admin.backEditor">返回编辑器</a>
+      </div>
+    </section>
+
+    <div id="admin-loading" class="admin-state" role="status" aria-live="polite">
+      <p data-i18n="admin.loading">正在加载管理数据…</p>
+    </div>
+
+    <div id="admin-denied" class="admin-state error" hidden>
+      <h3 data-i18n="admin.deniedTitle">需要管理员权限</h3>
+      <p data-i18n="admin.deniedDesc">当前账号无法访问管理后台，请使用管理员账号登录。</p>
+      <a class="btn primary" href="/" data-i18n="admin.backEditor">返回编辑器</a>
+    </div>
+
+    <div id="admin-app" hidden>
+      <nav class="admin-tabs" role="tablist" data-i18n-aria-label="admin.tabsAria" aria-label="管理功能">
+        <button id="admin-tab-overview" class="admin-tab active" type="button" role="tab" aria-selected="true" aria-controls="admin-panel-overview" data-tab="overview" data-i18n="admin.tabs.overview">概览</button>
+        <button id="admin-tab-users" class="admin-tab" type="button" role="tab" aria-selected="false" aria-controls="admin-panel-users" data-tab="users" data-i18n="admin.tabs.users">注册用户</button>
+        <button id="admin-tab-snippets" class="admin-tab" type="button" role="tab" aria-selected="false" aria-controls="admin-panel-snippets" data-tab="snippets" data-i18n="admin.tabs.snippets">代码内容</button>
+        <button id="admin-tab-comments" class="admin-tab" type="button" role="tab" aria-selected="false" aria-controls="admin-panel-comments" data-tab="comments" data-i18n="admin.tabs.comments">评论</button>
+        <button id="admin-tab-feedback" class="admin-tab" type="button" role="tab" aria-selected="false" aria-controls="admin-panel-feedback" data-tab="feedback" data-i18n="admin.tabs.feedback">用户反馈</button>
+        <button id="admin-tab-database" class="admin-tab" type="button" role="tab" aria-selected="false" aria-controls="admin-panel-database" data-tab="database" data-i18n="admin.tabs.database">数据库</button>
+        <button id="admin-tab-audit" class="admin-tab" type="button" role="tab" aria-selected="false" aria-controls="admin-panel-audit" data-tab="audit" data-i18n="admin.tabs.audit">审计日志</button>
+      </nav>
+
+      <section id="admin-panel-overview" class="admin-panel" role="tabpanel" aria-labelledby="admin-tab-overview">
+        <div id="admin-overview-view" class="admin-view"></div>
+      </section>
+
+      <section id="admin-panel-users" class="admin-panel" role="tabpanel" aria-labelledby="admin-tab-users" hidden>
+        <form id="admin-users-filter" class="admin-filter-bar" role="search">
+          <input id="admin-users-q" type="search" maxlength="100" autocomplete="off" data-i18n-placeholder="admin.users.searchPlaceholder" data-i18n-aria-label="admin.users.searchAria" aria-label="搜索用户" placeholder="搜索用户名…" />
+          <select id="admin-users-status" data-i18n-aria-label="admin.users.statusAria" aria-label="账号状态">
+            <option value="all" data-i18n="admin.users.statusAll">全部状态</option>
+            <option value="active" data-i18n="admin.users.statusActive">正常</option>
+            <option value="disabled" data-i18n="admin.users.statusDisabled">已禁用</option>
+          </select>
+          <select id="admin-users-role" data-i18n-aria-label="admin.users.roleAria" aria-label="账号角色">
+            <option value="all" data-i18n="admin.users.roleAll">全部角色</option>
+            <option value="user" data-i18n="admin.users.roleUser">用户</option>
+            <option value="admin" data-i18n="admin.users.roleAdmin">管理员</option>
+          </select>
+          <button class="btn primary" type="submit" data-i18n="admin.search">搜索</button>
+        </form>
+        <div id="admin-users-view" class="admin-view"></div>
+      </section>
+
+      <section id="admin-panel-snippets" class="admin-panel" role="tabpanel" aria-labelledby="admin-tab-snippets" hidden>
+        <form id="admin-snippets-filter" class="admin-filter-bar" role="search">
+          <input id="admin-snippets-q" type="search" maxlength="100" autocomplete="off" data-i18n-placeholder="admin.snippets.searchPlaceholder" data-i18n-aria-label="admin.snippets.searchAria" aria-label="搜索代码" placeholder="搜索标题、作者或标签…" />
+          <select id="admin-snippets-visibility" data-i18n-aria-label="admin.snippets.visibilityAria" aria-label="代码可见性">
+            <option value="all" data-i18n="admin.snippets.visibilityAll">全部可见性</option>
+            <option value="public" data-i18n="admin.snippets.public">公开</option>
+            <option value="private" data-i18n="admin.snippets.private">私密</option>
+          </select>
+          <button class="btn primary" type="submit" data-i18n="admin.search">搜索</button>
+        </form>
+        <div id="admin-snippets-view" class="admin-view"></div>
+      </section>
+
+      <section id="admin-panel-comments" class="admin-panel" role="tabpanel" aria-labelledby="admin-tab-comments" hidden>
+        <form id="admin-comments-filter" class="admin-filter-bar" role="search">
+          <input id="admin-comments-q" type="search" maxlength="100" autocomplete="off" data-i18n-placeholder="admin.comments.searchPlaceholder" data-i18n-aria-label="admin.comments.searchAria" aria-label="搜索评论" placeholder="搜索评论、作者或代码标题…" />
+          <button class="btn primary" type="submit" data-i18n="admin.search">搜索</button>
+        </form>
+        <div id="admin-comments-view" class="admin-view"></div>
+      </section>
+
+      <section id="admin-panel-feedback" class="admin-panel" role="tabpanel" aria-labelledby="admin-tab-feedback" hidden>
+        <form id="admin-feedback-filter" class="admin-filter-bar" role="search">
+          <input id="admin-feedback-q" type="search" maxlength="100" autocomplete="off" data-i18n-placeholder="admin.feedback.searchPlaceholder" data-i18n-aria-label="admin.feedback.searchAria" aria-label="搜索用户反馈" placeholder="搜索反馈内容、称呼或邮箱…" />
+          <select id="admin-feedback-status" data-i18n-aria-label="admin.feedback.statusAria" aria-label="按处理状态筛选">
+            <option value="all" data-i18n="admin.feedback.statusAll">全部状态</option>
+            <option value="open" data-i18n="admin.feedback.statusOpen">待处理</option>
+            <option value="resolved" data-i18n="admin.feedback.statusResolved">已处理</option>
+          </select>
+          <button class="btn primary" type="submit" data-i18n="admin.search">搜索</button>
+        </form>
+        <div id="admin-feedback-view" class="admin-view"></div>
+      </section>
+
+      <section id="admin-panel-database" class="admin-panel" role="tabpanel" aria-labelledby="admin-tab-database" hidden>
+        <div id="admin-database-view" class="admin-view"></div>
+      </section>
+
+      <section id="admin-panel-audit" class="admin-panel" role="tabpanel" aria-labelledby="admin-tab-audit" hidden>
+        <div id="admin-audit-view" class="admin-view"></div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="admin-secure-dialog" class="dialog wide" aria-labelledby="admin-secure-title">
+    <form id="admin-secure-form" class="dialog-body" method="dialog">
+      <header class="dialog-head">
+        <h3 id="admin-secure-title">确认操作</h3>
+        <button class="icon-btn" type="button" data-close="admin-secure-dialog" data-i18n-aria-label="action.close" aria-label="关闭">×</button>
+      </header>
+      <p id="admin-secure-message" class="dialog-desc"></p>
+      <label class="field" id="admin-secure-confirm-field" hidden>
+        <span id="admin-secure-confirm-label">确认</span>
+        <input id="admin-secure-confirm" type="text" maxlength="32" autocomplete="off" />
+      </label>
+      <label class="field">
+        <span data-i18n="admin.passwordLabel">管理员密码</span>
+        <input id="admin-secure-password" type="password" minlength="1" maxlength="128" autocomplete="current-password" required />
+      </label>
+      <p id="admin-secure-error" class="form-error" hidden></p>
+      <footer class="dialog-actions">
+        <button class="btn ghost" type="button" data-close="admin-secure-dialog" data-i18n="action.cancel">取消</button>
+        <button id="admin-secure-submit" class="btn danger" type="submit" data-i18n="admin.confirmAction">确认执行</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <noscript>This website requires JavaScript to use the administration page. 本网站需要启用 JavaScript 才能使用管理后台。</noscript>
+
+  <script src="/static/js/i18n.js?v=20261126-round13"></script>
+  <script src="/static/js/api.js?v=20261126-round13"></script>
+  <script src="/static/js/admin.js?v=20261126-round13"></script>
+</body>
+</html>

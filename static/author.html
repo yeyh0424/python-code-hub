@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0b0e14" />
+  <meta name="application-name" content="Zzurvanaes" />
+  <meta name="description" content="__PAGE_DESCRIPTION__" />
+  <meta name="robots" content="__PAGE_ROBOTS__" />
+  <link rel="canonical" href="__CANONICAL_URL__" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content="Zzurvanaes" />
+  <meta property="og:title" content="__OG_TITLE__" />
+  <meta property="og:description" content="__PAGE_DESCRIPTION__" />
+  <meta property="og:url" content="__CANONICAL_URL__" />
+  <meta property="og:locale" data-i18n-content="meta.ogLocale" content="zh_CN" />
+  <meta property="og:locale:alternate" data-i18n-content="meta.ogLocaleAlt" content="zh_TW" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="__OG_TITLE__" />
+  <meta name="twitter:description" content="__PAGE_DESCRIPTION__" />
+  <title>__PAGE_TITLE__</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e14'/%3E%3Ctext x='32' y='43' font-family='Consolas,monospace' font-size='28' font-weight='700' text-anchor='middle' fill='%234cc2ff'%3EZz%3C/text%3E%3C/svg%3E" />
+  <script src="/static/js/theme.js?v=20261126-round13"></script>
+  <link rel="stylesheet" href="/static/css/style.css?v=20261126-round13" />
+</head>
+<body class="page-body">
+  <a class="skip-link" href="#main-content" data-i18n="a11y.skip">跳到主要内容</a>
+  <header class="topbar">
+    <a class="brand" href="/" title="返回编辑器" data-i18n-title="nav.backToEditor">
+      <div class="logo">Zz</div>
+      <div class="brand-text">
+        <h1>Zzurvanaes</h1>
+        <p data-i18n="brand.subtitle">Python 代码发布 · 在线运行</p>
+      </div>
+    </a>
+    <nav class="topnav">
+      <a class="nav-link" href="/" data-i18n="nav.editor">编辑器</a>
+      <a class="nav-link" href="/library" data-i18n="nav.library">代码库</a>
+      <button class="theme-toggle" type="button" data-theme-toggle data-i18n-title="theme.toLight" data-i18n-aria-label="theme.toggle" aria-label="切换主题" title="切换为浅色主题" aria-pressed="false">
+        <span class="theme-icon theme-icon-sun" aria-hidden="true">☀</span>
+        <span class="theme-icon theme-icon-moon" aria-hidden="true">☾</span>
+      </button>
+      <div class="lang-switch" role="group" data-i18n-aria-label="lang.group" aria-label="语言">
+        <button class="lang-option" type="button" data-lang="zh-CN" aria-pressed="false" title="切换为中文" data-i18n-title="lang.zhTitle">中</button>
+        <button class="lang-option" type="button" data-lang="zh-TW" aria-pressed="false" title="切换为繁体中文" data-i18n-title="lang.zhTWTitle">繁</button>
+        <button class="lang-option" type="button" data-lang="ja" aria-pressed="false" title="切换为日语" data-i18n-title="lang.jaTitle">日</button>
+        <button class="lang-option" type="button" data-lang="es" aria-pressed="false" title="切换为西班牙语" data-i18n-title="lang.esTitle">ES</button>
+        <button class="lang-option" type="button" data-lang="en" aria-pressed="false" title="切换为英文" data-i18n-title="lang.enTitle">EN</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="page-main author-main" tabindex="-1">
+    <div id="author-state" class="empty-state" data-i18n="author.loading">加载中…</div>
+
+    <section id="author-view" class="author-hero" hidden>
+      <div class="author-profile">
+        <div id="author-avatar" class="author-avatar" aria-hidden="true">?</div>
+        <div class="author-info">
+          <div class="author-name-line">
+            <h2 id="author-name"></h2>
+            <span id="author-official" class="badge official" data-i18n="author.official" hidden>官方账号</span>
+          </div>
+          <p id="author-handle" class="author-handle" hidden></p>
+          <p id="author-headline" class="author-headline" hidden></p>
+          <p id="author-bio" class="author-bio"></p>
+          <div id="author-details" class="author-details" hidden>
+            <span id="author-location" class="author-detail" hidden></span>
+            <span id="author-company" class="author-detail" hidden></span>
+            <a id="author-website" class="author-detail author-link" target="_blank" rel="noopener noreferrer" hidden></a>
+            <a id="author-github" class="author-detail author-link" target="_blank" rel="noopener noreferrer" hidden></a>
+          </div>
+          <div id="author-skills" class="author-skills" data-i18n-aria-label="author.skillsAria" aria-label="技能标签" hidden></div>
+          <p id="author-joined" class="author-joined"></p>
+        </div>
+        <div class="author-self-actions">
+          <a id="author-edit" class="btn ghost mini" href="/?account=1" data-i18n="author.editProfile" hidden>编辑资料</a>
+        </div>
+      </div>
+      <div id="author-stats" class="author-stat-grid"></div>
+    </section>
+
+    <section id="author-results" class="author-results" hidden>
+      <div class="author-controls">
+        <form id="author-search-form" class="search-bar" role="search">
+          <input
+            id="author-search-input"
+            type="search"
+            name="q"
+            maxlength="100"
+            data-i18n-placeholder="author.searchPlaceholder"
+            placeholder="在此作者的作品中搜索…"
+            autocomplete="off"
+            data-i18n-aria-label="author.searchAria"
+            aria-label="搜索该作者的公开代码"
+          />
+          <button class="btn primary" type="submit" data-i18n="library.searchButton">搜索</button>
+        </form>
+        <label class="sort-picker">
+          <span data-i18n="library.sortLabel">排序</span>
+          <select id="author-sort" data-i18n-aria-label="author.sortAria" aria-label="作者作品排序方式">
+            <option value="newest" data-i18n="library.sortNewest">最新更新</option>
+            <option value="popular" data-i18n="library.sortPopular">最热门</option>
+          </select>
+        </label>
+      </div>
+      <div class="results-head author-results-head">
+        <span id="author-count" class="results-count" aria-live="polite"></span>
+        <a class="btn ghost" href="/library" data-i18n="author.browseLibrary">浏览全部代码</a>
+      </div>
+      <div id="author-grid" class="snippet-grid" aria-live="polite"></div>
+      <nav id="author-pager" class="pager" hidden data-i18n-aria-label="library.pagerAria" aria-label="分页">
+        <button id="author-prev" class="btn ghost" type="button" data-i18n="library.prev">上一页</button>
+        <span id="author-page-info" class="page-info"></span>
+        <button id="author-next" class="btn ghost" type="button" data-i18n="library.next">下一页</button>
+      </nav>
+    </section>
+  </main>
+
+  <footer class="site-footer" data-i18n="library.footer">Zzurvanaes Code · 代码在浏览器内运行</footer>
+
+  <noscript>This website requires JavaScript to view author profiles. 本网站需要启用 JavaScript 才能查看作者主页。</noscript>
+
+  <script src="/static/js/i18n.js?v=20261126-round13"></script>
+  <script src="/static/js/api.js?v=20261126-round13"></script>
+  <script src="/static/js/snippet-cards.js?v=20261126-round13"></script>
+  <script src="/static/js/author.js?v=20261126-round13"></script>
+  <script src="/static/js/feedback.js?v=20261126-round13"></script>
+</body>
+</html>

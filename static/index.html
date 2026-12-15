@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
+  <meta name="theme-color" content="#0b0e14" />
+  <meta name="application-name" content="Zzurvanaes" />
+  <meta name="description" data-i18n-content="meta.index.description" content="Zzurvanaes 是一个可在浏览器内运行 Python 的代码分享站：在线编辑、运行、保存并公开分享 Python 代码，支持简体中文、繁體中文、日本語、Español 和 English。" />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://zzurvanaes.info/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Zzurvanaes" />
+  <meta property="og:title" data-i18n-content="meta.index.title" content="Zzurvanaes · Python 代码站" />
+  <meta property="og:description" data-i18n-content="meta.index.description" content="Zzurvanaes 是一个可在浏览器内运行 Python 的代码分享站：在线编辑、运行、保存并公开分享 Python 代码，支持简体中文、繁體中文、日本語、Español 和 English。" />
+  <meta property="og:url" content="https://zzurvanaes.info/" />
+  <meta property="og:locale" data-i18n-content="meta.ogLocale" content="zh_CN" />
+  <meta property="og:locale:alternate" data-i18n-content="meta.ogLocaleAlt" content="zh_TW" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:locale:alternate" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" data-i18n-content="meta.index.title" content="Zzurvanaes · Python 代码站" />
+  <meta name="twitter:description" data-i18n-content="meta.index.description" content="Zzurvanaes 是一个可在浏览器内运行 Python 的代码分享站：在线编辑、运行、保存并公开分享 Python 代码，支持简体中文、繁體中文、日本語、Español 和 English。" />
+  <title data-i18n="meta.index.title">Zzurvanaes · Python 代码站</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e14'/%3E%3Ctext x='32' y='43' font-family='Consolas,monospace' font-size='28' font-weight='700' text-anchor='middle' fill='%234cc2ff'%3EZz%3C/text%3E%3C/svg%3E" />
+  <script src="/static/js/theme.js?v=20261126-round13"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/theme/material-darker.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/theme/neo.min.css" />
+  <link rel="stylesheet" href="/static/css/style.css?v=20261126-round13" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="a11y.skip">跳到主要内容</a>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">Zz</div>
+      <div class="brand-text">
+        <h1>Zzurvanaes</h1>
+        <p data-i18n="brand.subtitle">Python 代码发布 · 在线运行</p>
+      </div>
+    </div>
+    <nav class="topnav">
+      <a class="nav-link" href="/library" data-i18n="nav.library">代码库</a>
+      <a class="nav-link" href="/library?sort=popular" data-i18n="nav.popular">热门</a>
+      <button class="theme-toggle" type="button" data-theme-toggle data-i18n-title="theme.toLight" data-i18n-aria-label="theme.toggle" aria-label="切换主题" title="切换为浅色主题" aria-pressed="false">
+        <span class="theme-icon theme-icon-sun" aria-hidden="true">☀</span>
+        <span class="theme-icon theme-icon-moon" aria-hidden="true">☾</span>
+      </button>
+      <div class="lang-switch" role="group" data-i18n-aria-label="lang.group" aria-label="语言">
+        <button class="lang-option" type="button" data-lang="zh-CN" aria-pressed="false" title="切换为中文" data-i18n-title="lang.zhTitle">中</button>
+        <button class="lang-option" type="button" data-lang="zh-TW" aria-pressed="false" title="切换为繁体中文" data-i18n-title="lang.zhTWTitle">繁</button>
+        <button class="lang-option" type="button" data-lang="ja" aria-pressed="false" title="切换为日语" data-i18n-title="lang.jaTitle">日</button>
+        <button class="lang-option" type="button" data-lang="es" aria-pressed="false" title="切换为西班牙语" data-i18n-title="lang.esTitle">ES</button>
+        <button class="lang-option" type="button" data-lang="en" aria-pressed="false" title="切换为英文" data-i18n-title="lang.enTitle">EN</button>
+      </div>
+      <button id="btn-auth" class="btn ghost" type="button" data-i18n="auth.open">登录 / 注册</button>
+      <details id="user-menu" class="user-menu" hidden>
+        <summary>
+          <span id="user-avatar" class="avatar">U</span>
+          <span id="user-name">用户</span>
+        </summary>
+        <div class="menu-panel">
+          <button id="btn-my-codes" class="menu-item" type="button" data-i18n="nav.myCodes">我的代码</button>
+          <button id="btn-favorites" class="menu-item" type="button" data-i18n="nav.favorites">我的收藏</button>
+          <button id="btn-account" class="menu-item" type="button" data-i18n="nav.account">账户设置</button>
+          <a id="btn-admin" class="menu-item" href="/admin" hidden data-i18n="nav.admin">管理后台</a>
+          <button id="btn-logout" class="menu-item danger" type="button" data-i18n="nav.logout">退出登录</button>
+        </div>
+      </details>
+    </nav>
+  </header>
+
+  <main id="main-content" class="workspace" tabindex="-1">
+    <section id="editor-panel" class="panel editor-panel">
+      <div class="panel-head">
+        <span class="tab active" id="editor-tab" title="">main.py</span>
+        <div class="actions">
+          <button id="btn-save" class="btn ghost" type="button" data-i18n="action.save" data-i18n-title="editor.saveTitle">保存</button>
+          <span id="kernel-status" class="status loading" role="status" aria-live="polite">引擎加载中…</span>
+          <button id="btn-run" class="btn primary" type="button" disabled data-i18n-title="editor.runTitle">
+            <span data-i18n="editor.run">运行</span> <kbd>Ctrl+↵</kbd>
+          </button>
+        </div>
+      </div>
+      <div id="fork-lineage" class="fork-lineage" hidden></div>
+      <div class="editor-toolbar" role="toolbar" data-i18n-aria-label="editor.toolbarAria" aria-label="编辑器工具">
+        <label class="example-picker">
+          <span class="example-label" data-i18n="editor.examples">示例</span>
+          <select id="example-select" data-i18n-aria-label="editor.examplesAria">
+            <option value="" selected data-i18n="editor.examplePlaceholder">插入示例…</option>
+            <option value="hello" data-i18n="editor.exampleHello">Hello World</option>
+            <option value="fibonacci" data-i18n="editor.exampleFibonacci">斐波那契数列</option>
+            <option value="matplotlib" data-i18n="editor.exampleMatplotlib">Matplotlib 绘图</option>
+            <option value="data" data-i18n="editor.exampleData">数据处理</option>
+          </select>
+        </label>
+        <div class="editor-toolbar-actions">
+          <button id="btn-stdin" class="btn ghost mini stdin-btn" type="button" data-i18n-title="stdin.openTitle" title="设置标准输入">
+            <span data-i18n="stdin.button">输入</span>
+            <span id="stdin-badge" class="stdin-badge" hidden aria-hidden="true"></span>
+          </button>
+          <button id="btn-modules" class="btn ghost mini" type="button" data-modules-open data-i18n="modules.button" data-i18n-title="modules.openTitle" title="管理 Python 模块">模块</button>
+          <button id="btn-font" class="btn ghost mini" type="button" data-codefont-open data-i18n="font.button" data-i18n-title="font.openTitle" title="调整代码字体">字体</button>
+          <button id="btn-wrap" class="btn ghost mini toggle-btn" type="button" aria-pressed="false" aria-keyshortcuts="Alt+Z" data-i18n="editor.wrap" data-i18n-title="editor.wrapEnableTitle" title="开启自动换行（Alt+Z）">换行</button>
+          <button id="btn-focus" class="btn ghost mini toggle-btn" type="button" aria-pressed="false" aria-keyshortcuts="Escape" data-i18n="editor.focus" data-i18n-title="editor.focusOnTitle" title="进入专注模式">专注</button>
+          <button id="btn-shortcuts" class="btn ghost mini" type="button" data-i18n="editor.shortcuts" data-i18n-title="editor.shortcutsTitle" title="查看键盘快捷键">快捷键</button>
+          <button id="btn-copy-code" class="btn ghost mini" type="button" data-i18n="editor.copyCode" data-i18n-title="editor.copyCodeTitle">复制</button>
+          <button id="btn-download" class="btn ghost mini" type="button" data-i18n="editor.download" data-i18n-title="editor.downloadTitle">下载</button>
+        </div>
+      </div>
+      <div id="draft-banner" class="draft-banner" hidden>
+        <span id="draft-banner-text" class="draft-banner-text" role="status" aria-live="polite"></span>
+        <div class="draft-banner-actions">
+          <button id="btn-draft-restore" class="btn primary mini" type="button" data-i18n="editor.draftRestore">恢复草稿</button>
+          <button id="btn-draft-discard" class="btn ghost mini" type="button" data-i18n="editor.draftDiscard">放弃</button>
+        </div>
+      </div>
+      <div class="editor-wrap">
+        <textarea id="editor" spellcheck="false"></textarea>
+      </div>
+      <div class="editor-statusbar" role="group" data-i18n-aria-label="editor.statusBarAria" aria-label="编辑器状态">
+        <span id="editor-position" class="editor-status-item"></span>
+        <span id="editor-selection" class="editor-status-item" aria-live="polite" hidden></span>
+        <span id="focus-indicator" class="editor-status-item focus-indicator" data-i18n="editor.focusActive" hidden>专注模式</span>
+        <span class="editor-status-spacer"></span>
+        <span id="editor-wrap-state" class="editor-status-item"></span>
+        <span id="editor-counts" class="editor-status-item"></span>
+      </div>
+      <footer class="panel-foot">
+        <span data-i18n="editor.footerLocal">代码仅在浏览器本地执行，不会上传到服务器</span>
+        <span id="draft-status" class="draft-status" role="status" aria-live="polite" hidden></span>
+        <span data-i18n="editor.footerLimit">Python 3 · 单次运行上限 20 秒</span>
+      </footer>
+    </section>
+
+    <div id="split-handle" class="split-handle" role="separator" tabindex="0" aria-orientation="vertical" aria-controls="editor-panel output-panel" aria-valuemin="35" aria-valuemax="72" aria-valuenow="56" data-i18n-aria-label="editor.splitLabel" data-i18n-title="editor.splitTitle" aria-label="调整编辑器与结果区宽度" title="拖动调整宽度，双击恢复默认">
+      <span class="split-handle-grip" aria-hidden="true"></span>
+    </div>
+
+    <section id="output-panel" class="panel output-panel">
+      <div class="panel-head">
+        <span class="tab active" data-i18n="editor.output">运行结果</span>
+        <div class="actions">
+          <button id="btn-history" class="btn ghost history-btn" type="button" data-i18n-title="history.openTitle" title="查看本机运行历史">
+            <span data-i18n="history.button">历史</span>
+            <span id="history-badge" class="history-badge" hidden aria-hidden="true"></span>
+          </button>
+          <button id="btn-copy-output" class="btn ghost" type="button" data-i18n="output.copy" data-i18n-title="output.copyTitle">复制</button>
+          <button id="btn-download-output" class="btn ghost" type="button" data-i18n="output.download" data-i18n-title="output.downloadTitle">导出</button>
+          <button id="btn-clear" class="btn ghost" type="button" data-i18n="editor.clear">清空</button>
+          <button id="btn-restart" class="btn ghost" type="button" data-i18n="editor.restart">重启内核</button>
+        </div>
+      </div>
+      <div id="output" class="output" aria-live="polite"></div>
+      <div id="figures" class="figures" data-i18n-aria-label="editor.figuresAria" aria-label="图表输出"></div>
+    </section>
+  </main>
+
+  <dialog id="auth-dialog" class="dialog auth-dialog" aria-labelledby="auth-title">
+    <form id="auth-form" class="dialog-inner" novalidate>
+      <div class="dialog-head">
+        <h2 id="auth-title" data-i18n="auth.loginTitle">登录</h2>
+        <button type="button" class="icon-btn" data-close="auth-dialog" data-i18n-aria-label="action.close" aria-label="关闭">✕</button>
+      </div>
+      <div class="auth-tabs" role="tablist" data-i18n-aria-label="auth.tabsLabel" aria-label="登录或注册">
+        <button type="button" class="auth-tab active" data-mode="login" role="tab" data-i18n="auth.login">登录</button>
+        <button type="button" class="auth-tab" data-mode="register" role="tab" data-i18n="auth.register">注册</button>
+      </div>
+      <div id="auth-intro" class="auth-intro" hidden>
+        <p class="auth-intro-title" data-i18n="auth.registerIntro">创建账户，把代码、版本和收藏留在自己的资料页。</p>
+        <ul class="auth-benefits">
+          <li data-i18n="auth.benefitSave">同步保存代码与版本</li>
+          <li data-i18n="auth.benefitProfile">拥有公开作者主页</li>
+          <li data-i18n="auth.benefitCommunity">参与评论、收藏与反馈</li>
+        </ul>
+      </div>
+      <label class="field" id="auth-display-field" hidden>
+        <span data-i18n="auth.displayName">显示名称（可选）</span>
+        <input id="auth-display-name" name="display-name" autocomplete="nickname" maxlength="40" data-i18n-placeholder="auth.displayNamePlaceholder" placeholder="例如：林夏；留空则显示用户名" />
+        <small class="form-hint" data-i18n="auth.displayNameHint">会显示在作者主页和分享页，之后可在账户设置中修改。</small>
+      </label>
+      <label class="field">
+        <span data-i18n="auth.username">用户名</span>
+        <input id="auth-username" name="username" autocomplete="username" maxlength="32" required aria-describedby="auth-username-state" />
+        <small id="auth-username-state" class="auth-field-state" role="status" aria-live="polite"></small>
+      </label>
+      <label class="field">
+        <span data-i18n="auth.password">密码</span>
+        <span class="password-field">
+          <input id="auth-password" name="password" type="password" autocomplete="current-password" maxlength="128" required />
+          <button id="auth-password-toggle" class="password-toggle" type="button" data-toggle-password="auth-password" data-i18n="auth.showPassword" data-i18n-aria-label="auth.showPassword" aria-label="显示密码">显示</button>
+        </span>
+        <span id="auth-strength" class="auth-strength" hidden aria-live="polite">
+          <span class="auth-strength-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="auth-strength-label" class="auth-strength-label"></span>
+        </span>
+      </label>
+      <label class="field" id="auth-confirm-field" hidden>
+        <span data-i18n="auth.confirmPassword">确认密码</span>
+        <span class="password-field">
+          <input id="auth-password2" name="password2" type="password" autocomplete="new-password" maxlength="128" />
+          <button id="auth-password2-toggle" class="password-toggle" type="button" data-toggle-password="auth-password2" data-i18n="auth.showPassword" data-i18n-aria-label="auth.showPassword" aria-label="显示密码">显示</button>
+        </span>
+      </label>
+      <p id="auth-error" class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" data-close="auth-dialog" data-i18n="action.cancel">取消</button>
+        <button id="auth-submit" class="btn primary" type="submit" data-i18n="auth.loginSubmit">登录</button>
+      </div>
+      <p id="auth-hint" class="form-hint" data-i18n="auth.hint">登录后可把代码保存到本机服务器，随时在「我的代码」中找回。</p>
+    </form>
+  </dialog>
+
+  <dialog id="save-dialog" class="dialog" aria-labelledby="save-dialog-title">
+    <form id="save-form" class="dialog-inner" novalidate>
+      <div class="dialog-head">
+        <h2 id="save-dialog-title" data-i18n="save.title">保存代码</h2>
+        <button type="button" class="icon-btn" data-close="save-dialog" data-i18n-aria-label="action.close" aria-label="关闭">✕</button>
+      </div>
+      <label class="field">
+        <span data-i18n="save.titleLabel">标题</span>
+        <input id="save-title" maxlength="100" data-i18n-placeholder="save.titlePlaceholder" placeholder="例如：斐波那契数列" required />
+      </label>
+      <label class="field">
+        <span data-i18n="save.descriptionLabel">简介（可选）</span>
+        <textarea id="save-description" rows="2" maxlength="280" data-i18n-placeholder="save.descriptionPlaceholder" placeholder="用一两句话介绍代码的用途和亮点"></textarea>
+      </label>
+      <p class="form-hint" data-i18n="save.descriptionHint">简介会显示在代码库卡片和分享页，也会用于搜索与页面摘要。</p>
+      <label class="field">
+        <span data-i18n="save.tagsLabel">标签</span>
+        <input id="save-tags" maxlength="120" data-i18n-placeholder="save.tagsPlaceholder" placeholder="用逗号分隔，最多 5 个" autocomplete="off" />
+      </label>
+      <p class="form-hint" data-i18n="save.tagsHint">标签会显示在代码库中，方便他人按主题查找。</p>
+      <p id="save-hint" class="form-hint" data-i18n="save.hintNew">保存到「我的代码」；之后可在列表中公开分享。</p>
+      <p id="save-error" class="form-error" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" data-close="save-dialog" data-i18n="action.cancel">取消</button>
+        <button id="save-submit" class="btn primary" type="submit" data-i18n="save.submit">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="codes-dialog" class="dialog wide" aria-labelledby="codes-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 id="codes-dialog-title" data-i18n="codes.title">我的代码</h2>
+        <button type="button" class="icon-btn" data-close="codes-dialog" data-i18n-aria-label="action.close" aria-label="关闭">✕</button>
+      </div>
+      <div id="codes-list" class="codes-list"></div>
+      <div class="dialog-actions">
+        <button id="btn-new-code" class="btn ghost" type="button" data-i18n="codes.new">＋ 新建代码</button>
+        <button type="button" class="btn ghost" data-close="codes-dialog" data-i18n="action.close">关闭</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="revisions-dialog" class="dialog wide revisions-dialog" aria-labelledby="revisions-dialog-title" aria-describedby="revisions-description">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <div>
+          <h2 id="revisions-dialog-title" data-i18n="revisions.title">版本历史</h2>
+          <p id="revisions-subtitle" class="revisions-subtitle"></p>
+        </div>
+        <button type="button" class="icon-btn" data-close="revisions-dialog" data-i18n-aria-label="action.close" aria-label="关闭">✕</button>
+      </div>
+      <p id="revisions-description" class="form-hint revisions-description" data-i18n="revisions.description">创建代码和每次保存修改后都会自动保留一个版本，最多 20 个；仅自己可见。</p>
+      <p id="revisions-state" class="revisions-state" role="status"></p>
+      <div id="revisions-list" class="revisions-list"></div>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" data-close="revisions-dialog" data-i18n="action.close">关闭</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="favorites-dialog" class="dialog wide" aria-labelledby="favorites-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 id="favorites-dialog-title" data-i18n="favorites.title">我的收藏</h2>
+        <button type="button" class="icon-btn" data-close="favorites-dialog" data-i18n-aria-label="action.close" aria-label="关闭">✕</button>
+      </div>
+      <p id="favorites-count" class="form-hint" hidden></p>
+      <div id="favorites-list" class="favorites-list" aria-live="polite"></div>
+      <div class="dialog-actions">
+        <button type="button" class="btn ghost" data-close="favorites-dialog" data-i18n="action.close">关闭</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="share-dialog" class="dialog" aria-labelledby="share-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 id="share-dialog-title" data-i18n="share.title">公开分享</h2>
+        <button type="button" class="icon-btn" data-close="share-dialog" data-i18n-aria-label="action.close" aria-label="关闭">✕</button>
+      </div>
+      <p class="form-hint" data-i18n="share.hint">这段代码已公开，任何拿到链接的人都可以查看（只读）。</p>
+      <label class="field">
+        <span data-i18n="share.linkLabel">分享链接</span>
+        <input id="share-link" readonly />
+      </label>
+      <div class="dialog-actions">
+        <a id="share-open" class="btn ghost" href="/library" target="_blank" rel="noopener" data-i18n="share.open">打开分享页</a>
+        <button id="share-copy" class="btn primary" type="button" data-i18n="share.copy">复制链接</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="account-dialog" class="dialog wide" aria-labelledby="account-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 id="account-dialog-title" data-i18n="account.title">账户设置</h2>
+        <button type="button" class="icon-btn" data-close="account-dialog" data-i18n-aria-label="action.close" aria-label="关闭">✕</button>
+      </div>
+      <div class="account-summary">
+        <div id="account-avatar" class="account-avatar" aria-hidden="true">?</div>
+        <div class="account-summary-info">
+          <strong id="account-display-name"></strong>
+          <span id="account-handle" class="account-handle"></span>
+          <a id="account-public-link" class="account-public-link" href="/" target="_blank" rel="noopener" data-i18n="account.viewPublic">查看公开主页 ↗</a>
+        </div>
+        <div class="account-completeness">
+          <div id="account-progress" class="account-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-i18n-aria-label="account.completenessAria" aria-label="资料完整度">
+            <span id="account-progress-fill" class="account-progress-fill"></span>
+          </div>
+          <span id="account-progress-label" class="account-progress-label"></span>
+        </div>
+      </div>
+      <p id="account-joined" class="form-hint"></p>
+      <h3 class="dialog-subtitle" data-i18n="account.profileTitle">公开资料</h3>
+      <p class="form-hint" data-i18n="account.profileHint">以下信息会显示在你的公开作者主页，请只填写愿意公开的内容。</p>
+      <form id="profile-form" class="profile-form" novalidate>
+        <div class="profile-grid">
+          <label class="field">
+            <span data-i18n="account.displayNameLabel">显示名称</span>
+            <input id="profile-display-name" type="text" maxlength="40" autocomplete="name" data-i18n-placeholder="account.displayNamePlaceholder" placeholder="例如：林小舟 / Ada L." />
+          </label>
+          <label class="field">
+            <span data-i18n="account.headlineLabel">一句话介绍</span>
+            <input id="profile-headline" type="text" maxlength="80" autocomplete="organization-title" data-i18n-placeholder="account.headlinePlaceholder" placeholder="例如：Python 后端 / 数据可视化爱好者" />
+          </label>
+          <label class="field">
+            <span data-i18n="account.locationLabel">所在地</span>
+            <input id="profile-location" type="text" maxlength="80" autocomplete="address-level2" data-i18n-placeholder="account.locationPlaceholder" placeholder="例如：杭州 / Berlin" />
+          </label>
+          <label class="field">
+            <span data-i18n="account.companyLabel">公司 / 组织</span>
+            <input id="profile-company" type="text" maxlength="80" autocomplete="organization" data-i18n-placeholder="account.companyPlaceholder" placeholder="例如：独立开发者 / Acme Inc." />
+          </label>
+          <label class="field">
+            <span data-i18n="account.websiteLabel">个人网站</span>
+            <input id="profile-website" type="url" maxlength="200" inputmode="url" autocomplete="url" data-i18n-placeholder="account.websitePlaceholder" placeholder="https://example.com" />
+          </label>
+          <label class="field">
+            <span data-i18n="account.githubLabel">GitHub</span>
+            <input id="profile-github" type="text" maxlength="120" autocomplete="off" spellcheck="false" data-i18n-placeholder="account.githubPlaceholder" placeholder="用户名或 github.com/用户名" />
+          </label>
+          <label class="field field-full">
+            <span data-i18n="account.skillsLabel">技能标签</span>
+            <input id="profile-skills" type="text" maxlength="200" autocomplete="off" spellcheck="false" data-i18n-placeholder="account.skillsPlaceholder" placeholder="用逗号分隔，例如：Python, FastAPI, 数据分析" aria-describedby="profile-skills-hint" />
+          </label>
+        </div>
+        <p id="profile-skills-hint" class="form-hint" data-i18n="account.skillsHint">最多 8 个，每个不超过 20 个字符，用逗号分隔。</p>
+        <label class="field">
+          <span data-i18n="account.bioLabel">简介</span>
+          <textarea id="profile-bio" rows="4" maxlength="500" data-i18n-placeholder="account.bioPlaceholder" placeholder="展开介绍你的经历、项目或代码方向（最多 500 字）" aria-describedby="profile-bio-hint"></textarea>
+        </label>
+        <p id="profile-bio-hint" class="form-hint" data-i18n="account.bioHint">简介会显示在你的公开作者主页。</p>
+        <p id="profile-error" class="form-error" hidden></p>
+        <div class="profile-form-foot">
+          <span id="profile-counter" class="bio-counter" aria-live="polite">0 / 500</span>
+          <button id="profile-submit" class="btn primary mini" type="submit" data-i18n="account.profileSave">保存资料</button>
+        </div>
+      </form>
+      <p id="account-error" class="form-error" hidden></p>
+      <div id="account-stats" class="account-stats" aria-live="polite"></div>
+      <h3 class="dialog-subtitle" data-i18n="account.passwordTitle">修改密码</h3>
+      <form id="password-form" class="password-form" novalidate>
+        <label class="field">
+          <span data-i18n="account.currentPassword">当前密码</span>
+          <input id="password-current" type="password" autocomplete="current-password" maxlength="128" required />
+        </label>
+        <label class="field">
+          <span data-i18n="account.newPassword">新密码</span>
+          <input id="password-new" type="password" autocomplete="new-password" maxlength="128" required />
+        </label>
+        <label class="field">
+          <span data-i18n="account.confirmPassword">确认新密码</span>
+          <input id="password-confirm" type="password" autocomplete="new-password" maxlength="128" required />
+        </label>
+        <p id="password-error" class="form-error" hidden></p>
+        <p class="form-hint" data-i18n="account.passwordHint">修改后其他设备上的登录会失效，当前设备保持登录。</p>
+        <div class="dialog-actions">
+          <button type="button" class="btn ghost" data-close="account-dialog" data-i18n="action.cancel">取消</button>
+          <button id="password-submit" class="btn primary" type="submit" data-i18n="account.changeSubmit">更新密码</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="stdin-dialog" class="dialog wide stdin-dialog" aria-labelledby="stdin-dialog-title" aria-describedby="stdin-description stdin-hint">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 id="stdin-dialog-title" data-i18n="stdin.title">标准输入</h2>
+        <button type="button" class="icon-btn" data-close="stdin-dialog" data-i18n-aria-label="action.close" aria-label="关闭">✕</button>
+      </div>
+      <p id="stdin-description" class="form-hint stdin-description" data-i18n="stdin.description">为 input() 准备逐行输入。内容只保存在当前浏览器，不会上传。</p>
+      <label class="field stdin-field">
+        <span class="sr-only" data-i18n="stdin.title">标准输入</span>
+        <textarea id="stdin-text" class="stdin-text" rows="8" maxlength="100000" spellcheck="false" autocomplete="off" data-i18n-placeholder="stdin.placeholder" placeholder="第一行输入…&#10;第二行输入…"></textarea>
+      </label>
+      <div class="stdin-dialog-meta">
+        <span id="stdin-count" class="stdin-count" aria-live="polite"></span>
+        <button id="btn-stdin-clear" class="btn ghost mini" type="button" data-i18n="editor.clear">清空</button>
+      </div>
+      <p id="stdin-hint" class="form-hint" data-i18n="stdin.hint">Python 的 input() 会按顺序读取这些行；行数不足时会抛出 EOFError。</p>
+      <div class="dialog-actions">
+        <button type="button" class="btn primary" data-close="stdin-dialog" data-i18n="action.close">关闭</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="history-dialog" class="dialog wide history-dialog" aria-labelledby="history-dialog-title" aria-describedby="history-description">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 id="history-dialog-title" data-i18n="history.title">运行历史</h2>
+        <button type="button" class="icon-btn" data-close="history-dialog" data-i18n-aria-label="action.close" aria-label="关闭">✕</button>
+      </div>
+      <p id="history-description" class="form-hint history-description" data-i18n="history.description">最近 10 次运行只保存在当前浏览器，可恢复代码与标准输入；不会上传。</p>
+      <p id="history-empty" class="history-empty" data-i18n="history.empty" hidden>还没有运行记录。运行一次代码后会自动记录最近 10 次结果。</p>
+      <div id="history-list" class="history-list" aria-live="polite"></div>
+      <div class="history-footer">
+        <button id="btn-history-clear" class="btn ghost mini" type="button" data-i18n="history.clear">清空历史</button>
+        <button type="button" class="btn primary" data-close="history-dialog" data-i18n="action.close">关闭</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="shortcuts-dialog" class="dialog wide" aria-labelledby="shortcuts-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 id="shortcuts-dialog-title" data-i18n="editor.shortcutDialogTitle">键盘快捷键</h2>
+        <button type="button" class="icon-btn" data-close="shortcuts-dialog" data-i18n-aria-label="action.close" aria-label="关闭">✕</button>
+      </div>
+      <dl id="shortcut-list" class="shortcut-list">
+        <div class="shortcut-row" data-shortcut-row="run">
+          <dt><span data-shortcut-combo="run">Ctrl + Enter</span></dt>
+          <dd><span data-i18n="editor.shortcutRun">运行代码</span><button class="btn ghost mini shortcut-edit" type="button" data-shortcut-edit="run" data-i18n="shortcuts.edit">修改</button></dd>
+        </div>
+        <div class="shortcut-row" data-shortcut-row="save">
+          <dt><span data-shortcut-combo="save">Ctrl + S</span></dt>
+          <dd><span data-i18n="editor.shortcutSave">保存代码</span><button class="btn ghost mini shortcut-edit" type="button" data-shortcut-edit="save" data-i18n="shortcuts.edit">修改</button></dd>
+        </div>
+        <div class="shortcut-row" data-shortcut-row="copy">
+          <dt><span data-shortcut-combo="copy">Ctrl + Shift + C</span></dt>
+          <dd><span data-i18n="editor.shortcutCopy">复制全部代码</span><button class="btn ghost mini shortcut-edit" type="button" data-shortcut-edit="copy" data-i18n="shortcuts.edit">修改</button></dd>
+        </div>
+        <div class="shortcut-row" data-shortcut-row="wrap">
+          <dt><span data-shortcut-combo="wrap">Alt + Z</span></dt>
+          <dd><span data-i18n="editor.shortcutWrap">切换自动换行</span><button class="btn ghost mini shortcut-edit" type="button" data-shortcut-edit="wrap" data-i18n="shortcuts.edit">修改</button></dd>
+        </div>
+      </dl>
+      <p id="shortcut-capture-hint" class="shortcut-capture-hint" role="status" aria-live="polite" hidden></p>
+      <p id="shortcut-error" class="shortcut-error" role="alert" hidden></p>
+      <p class="form-hint" data-i18n="shortcuts.customHint">点击“修改”后按下新的组合键。组合必须包含 Ctrl 或 Alt；重复或浏览器保留的组合会被拒绝。</p>
+      <p class="form-hint" data-i18n="editor.shortcutHint">在编辑器外按 Ctrl+Enter 也可以运行；专注模式下按 Esc 退出；对话框打开时快捷键不会触发。</p>
+      <div class="dialog-actions">
+        <button id="shortcut-reset" class="btn ghost" type="button" data-i18n="shortcuts.reset">恢复默认</button>
+        <button type="button" class="btn ghost" data-close="shortcuts-dialog" data-i18n="action.close">关闭</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="modules-dialog" class="dialog wide modules-dialog" aria-labelledby="modules-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 id="modules-dialog-title" data-i18n="modules.title">Python 模块</h2>
+        <button type="button" class="icon-btn" data-close="modules-dialog" data-i18n-aria-label="action.close" aria-label="关闭">✕</button>
+      </div>
+      <p class="form-hint modules-intro" data-i18n="modules.intro">这里列出 Pyodide 内置的 180 个常用模块。运行代码时会自动加载 import 的模块；也可以按名称搜索、按分类筛选，并在这里提前加载。大型库首次加载可能需要几分钟，请保持页面打开。</p>
+      <div class="modules-controls">
+        <input id="modules-search" class="modules-search" type="search" autocomplete="off" spellcheck="false" data-i18n-placeholder="modules.searchPlaceholder" data-i18n-aria-label="modules.searchLabel" placeholder="搜索名称或说明…" aria-label="搜索模块" />
+        <select id="modules-category" class="modules-category" data-i18n-aria-label="modules.categoryLabel" aria-label="分类"></select>
+      </div>
+      <p id="modules-status" class="modules-status" aria-live="polite"></p>
+      <p id="modules-empty" class="modules-empty" data-i18n="modules.noResults" hidden>没有匹配的模块，请尝试其他关键词或分类。</p>
+      <div id="modules-list" class="modules-list"></div>
+      <div class="dialog-actions">
+        <button id="modules-refresh" class="btn ghost" type="button" data-i18n="modules.refresh">刷新状态</button>
+        <button type="button" class="btn primary" data-close="modules-dialog" data-i18n="modules.done">完成</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="font-dialog" class="dialog" aria-labelledby="font-dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 id="font-dialog-title" data-i18n="font.title">代码字体</h2>
+        <button type="button" class="icon-btn" data-close="font-dialog" data-i18n-aria-label="action.close" aria-label="关闭">✕</button>
+      </div>
+      <label class="field font-size-field">
+        <span><span data-i18n="font.sizeLabel">字号</span> · <output id="font-size-value" for="font-size">14 px</output></span>
+        <input id="font-size" type="range" min="12" max="22" step="1" value="14" />
+      </label>
+      <label class="field">
+        <span data-i18n="font.familyLabel">字体族</span>
+        <select id="font-family">
+          <option value="system" data-i18n="font.familySystem">系统等宽</option>
+          <option value="consolas" data-i18n="font.familyConsolas">Consolas</option>
+          <option value="cascadia" data-i18n="font.familyCascadia">Cascadia Code</option>
+          <option value="courier" data-i18n="font.familyCourier">Courier New</option>
+          <option value="firacode" data-i18n="font.familyFira">Fira Code</option>
+          <option value="jetbrains" data-i18n="font.familyJetBrains">JetBrains Mono</option>
+          <option value="source" data-i18n="font.familySource">Source Code Pro</option>
+          <option value="ibm" data-i18n="font.familyIbm">IBM Plex Mono</option>
+          <option value="ubuntu" data-i18n="font.familyUbuntu">Ubuntu Mono</option>
+          <option value="menlo" data-i18n="font.familyMenlo">Menlo</option>
+          <option value="monaco" data-i18n="font.familyMonaco">Monaco</option>
+          <option value="noto" data-i18n="font.familyNoto">Noto Sans Mono CJK</option>
+          <option value="sarasa" data-i18n="font.familySarasa">Sarasa Mono SC</option>
+          <option value="dejavu" data-i18n="font.familyDejaVu">DejaVu Sans Mono</option>
+          <option value="hack" data-i18n="font.familyHack">Hack</option>
+          <option value="inconsolata" data-i18n="font.familyInconsolata">Inconsolata</option>
+          <option value="roboto" data-i18n="font.familyRoboto">Roboto Mono</option>
+          <option value="space" data-i18n="font.familySpace">Space Mono</option>
+          <option value="overpass" data-i18n="font.familyOverpass">Overpass Mono</option>
+          <option value="redhat" data-i18n="font.familyRedHat">Red Hat Mono</option>
+          <option value="victor" data-i18n="font.familyVictor">Victor Mono</option>
+          <option value="anonymous" data-i18n="font.familyAnonymous">Anonymous Pro</option>
+          <option value="iosevka" data-i18n="font.familyIosevka">Iosevka</option>
+          <option value="intel" data-i18n="font.familyIntel">Intel One Mono</option>
+          <option value="custom" data-i18n="font.familyCustom">自定义字体…</option>
+        </select>
+      </label>
+      <label id="font-custom-field" class="field" hidden>
+        <span data-i18n="font.customLabel">自定义字体</span>
+        <input id="font-custom" type="text" maxlength="120" autocomplete="off" spellcheck="false" data-i18n-placeholder="font.customPlaceholder" placeholder="例如 Fira Code 或 &quot;My Font&quot;, monospace" />
+        <small class="form-hint" data-i18n="font.customHint">输入本机已安装的字体名称；多个字体可用逗号分隔，后面的作为回退。</small>
+      </label>
+      <div class="font-preview-block">
+        <span class="font-preview-label" data-i18n="font.previewLabel">预览</span>
+        <pre id="font-preview" class="font-preview" aria-hidden="true"></pre>
+      </div>
+      <p class="form-hint" data-i18n="font.hint">只调整代码编辑器和分享页代码的显示；部分字体需先在本机安装，未安装时会自动回退。</p>
+      <div class="dialog-actions">
+        <button id="font-reset" class="btn ghost" type="button" data-i18n="font.reset">恢复默认</button>
+        <button type="button" class="btn primary" data-close="font-dialog" data-i18n="font.done">完成</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <noscript>This website requires JavaScript to run. 本网站需要启用 JavaScript 才能运行。</noscript>
+
+  <script src="/static/js/i18n.js?v=20261126-round13"></script>
+  <script src="/static/js/api.js?v=20261126-round13"></script>
+  <script src="/static/js/codefont.js?v=20261126-round13"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/lib/codemirror.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/mode/python/python.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/addon/edit/matchbrackets.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/codemirror@5.65.16/addon/edit/closebrackets.min.js"></script>
+  <script src="/static/js/app.js?v=20261126-round13"></script>
+  <script src="/static/js/modules.js?v=20261126-round13"></script>
+  <script src="/static/js/account.js?v=20261126-round13"></script>
+  <script src="/static/js/feedback.js?v=20261126-round13"></script>
+</body>
+</html>
