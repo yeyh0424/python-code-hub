@@ -2,7 +2,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
-const root = "C:/Users/yeyhc/.dclaude/project/default/zzurvanaes";
+const root = require("path").join(__dirname, "..");
 const file = path.join(root, "static/js/i18n.js");
 const source = fs.readFileSync(file, "utf8");
 const marker = "const MESSAGES = ";

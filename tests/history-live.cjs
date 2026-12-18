@@ -3,13 +3,13 @@
 /*
  * 公网运行历史烟测：在 https://zzurvanaes.info 运行一次代码，
  * 验证历史徽标、条目、输出、导出与刷新后的本机持久化。
- * 运行：I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\history-live.cjs
+ * 运行：node tests\history-live.cjs
  */
 
 const assert = require("node:assert/strict");
 const {
   chromium,
-} = require("C:/Users/yeyhc/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright");
+} = require("playwright");
 
 const PUBLIC = "https://zzurvanaes.info";
 const EDGE = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";

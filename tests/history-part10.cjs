@@ -4,7 +4,7 @@
  * 第十轮本机运行历史回归：自动记录、localStorage 结构、复制/导出/恢复/删除/
  * 清空、刷新持久化、10 条上限、超长输出截断、XSS 安全、五语文案与 390px 布局。
  * 使用临时数据库启动独立服务，不触碰正式数据。
- * 运行：I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\history-part10.cjs
+ * 运行：node tests\history-part10.cjs
  */
 
 const assert = require("node:assert/strict");
@@ -14,9 +14,9 @@ const path = require("node:path");
 const { spawn } = require("node:child_process");
 const {
   chromium,
-} = require("C:/Users/yeyhc/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright");
+} = require("playwright");
 
-const PROJECT = "C:/Users/yeyhc/.dclaude/project/default/zzurvanaes";
+const PROJECT = require("path").join(__dirname, "..");
 const PYTHON = path.join(PROJECT, ".venv/Scripts/python.exe");
 const EDGE = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
 const PORT = 18112;

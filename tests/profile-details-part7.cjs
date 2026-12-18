@@ -14,7 +14,7 @@ const os = require("node:os");
 const path = require("node:path");
 const { spawn } = require("node:child_process");
 
-const PROJECT = "C:/Users/yeyhc/.dclaude/project/default/zzurvanaes";
+const PROJECT = require("path").join(__dirname, "..");
 const PYTHON = path.join(PROJECT, ".venv/Scripts/python.exe");
 const PORT = 18107;
 const BASE = `http://127.0.0.1:${PORT}`;

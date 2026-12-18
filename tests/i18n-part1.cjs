@@ -2,13 +2,13 @@
 
 /*
  * 多语言第 1 部分回归测试：静态文案、语言切换、自动检测、持久化与响应式布局。
- * 运行：I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\i18n-part1.cjs
+ * 运行：node tests\i18n-part1.cjs
  */
 
 const assert = require("node:assert/strict");
 const {
   chromium,
-} = require("C:/Users/yeyhc/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright");
+} = require("playwright");
 
 const BASE = process.env.ZZ_BASE || "http://127.0.0.1:8080";
 const PUBLIC_BASE = process.env.ZZ_PUBLIC_BASE || "https://zzurvanaes.info";
@@ -205,7 +205,7 @@ async function checkLibraryEnglish(page, label) {
       "zh-CN"
     );
     await page.screenshot({
-      path: "C:/Users/yeyhc/.dclaude/project/default/zzurvanaes/tests/i18n-mobile-zh.png",
+      path: require("path").join(__dirname, "i18n-mobile-zh.png"),
       fullPage: true,
     });
 

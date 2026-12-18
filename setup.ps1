@@ -1,12 +1,13 @@
 ﻿$ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 
-$basePython = "C:\Users\yeyhc\AppData\Local\DClaude\python\python.exe"
-if (-not (Test-Path $basePython)) {
-    $basePython = "G:\網站總管\python311-full-portable\python.exe"
+$basePython = $env:PYTHON_EXE
+if (-not $basePython) {
+    $cmd = Get-Command python -ErrorAction SilentlyContinue
+    if ($cmd) { $basePython = $cmd.Source }
 }
-if (-not (Test-Path $basePython)) {
-    throw '未找到可用的 Python 解释器，请手动修改 setup.ps1 中的 $basePython。'
+if (-not $basePython -or -not (Test-Path $basePython)) {
+    throw '未找到可用的 Python 解释器（需 3.11+），请设置环境变量 PYTHON_EXE 或手动修改 setup.ps1 中的 $basePython。'
 }
 
 if (-not (Test-Path ".venv\Scripts\python.exe")) {

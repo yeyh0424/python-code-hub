@@ -1,7 +1,7 @@
 "use strict";
 const fs = require("node:fs");
 const path = require("node:path");
-const root = "C:/Users/yeyhc/.dclaude/project/default/zzurvanaes";
+const root = require("path").join(__dirname, "..");
 const file = path.join(root, "static/js/app.js");
 let source = fs.readFileSync(file, "utf8");
 if (source.includes("const LOCALE_EDITOR =")) throw new Error("already integrated");

@@ -4,7 +4,7 @@
  * 繁體中文（台灣）回歸測試：自動偵測、切換與持久化、編輯器模板/範例、
  * 模組描述、分享頁/作者頁/404 的 SEO、390px 佈局與瀏覽器錯誤。
  * 使用臨時資料庫啟動獨立服務，不觸碰正式資料。
- * 運行：I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\i18n-zh-tw.cjs
+ * 運行：node tests\i18n-zh-tw.cjs
  */
 
 const assert = require("node:assert/strict");
@@ -14,9 +14,9 @@ const path = require("node:path");
 const { spawn } = require("node:child_process");
 const {
   chromium,
-} = require("C:/Users/yeyhc/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright");
+} = require("playwright");
 
-const PROJECT = "C:/Users/yeyhc/.dclaude/project/default/zzurvanaes";
+const PROJECT = require("path").join(__dirname, "..");
 const PYTHON = path.join(PROJECT, ".venv/Scripts/python.exe");
 const EDGE = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
 const PORT = 18109;

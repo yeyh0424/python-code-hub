@@ -3,7 +3,7 @@
 /*
  * 前端语言包静态校验：语言列表、键集合、占位符与危险模板字符。
  * 不启动服务，适合在提交前快速运行。
- * 运行：I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\i18n-locales.cjs
+ * 运行：node tests\i18n-locales.cjs
  */
 
 const assert = require("node:assert/strict");
@@ -11,7 +11,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 
-const PROJECT = "C:/Users/yeyhc/.dclaude/project/default/zzurvanaes";
+const PROJECT = require("path").join(__dirname, "..");
 const source = fs.readFileSync(
   path.join(PROJECT, "static/js/i18n.js"),
   "utf8"

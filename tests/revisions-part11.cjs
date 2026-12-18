@@ -5,7 +5,7 @@
  * 摘要/完整代码、恢复保留可见性并生成新快照、仅作者可见、级联删除、
  * 五语文案、XSS 安全、恢复后编辑器同步与 390px 布局。
  * 使用临时数据库与独立端口 18113。
- * 运行：I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\revisions-part11.cjs
+ * 运行：node tests\revisions-part11.cjs
  */
 
 const assert = require("node:assert/strict");
@@ -15,9 +15,9 @@ const path = require("node:path");
 const { spawn, spawnSync } = require("node:child_process");
 const {
   chromium,
-} = require("C:/Users/yeyhc/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright");
+} = require("playwright");
 
-const PROJECT = "C:/Users/yeyhc/.dclaude/project/default/zzurvanaes";
+const PROJECT = require("path").join(__dirname, "..");
 const PYTHON = path.join(PROJECT, ".venv/Scripts/python.exe");
 const EDGE = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
 const PORT = 18113;

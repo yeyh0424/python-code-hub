@@ -3,7 +3,7 @@
 /*
  * 第三部分回归测试：排序、标签、浏览/复制统计、快捷入口、账户概览与修改密码。
  * 使用临时数据库与独立端口，不触碰正式数据。
- * 运行：I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\polish-part3.cjs
+ * 运行：node tests\polish-part3.cjs
  */
 
 const assert = require("node:assert/strict");
@@ -13,9 +13,9 @@ const path = require("node:path");
 const { spawn } = require("node:child_process");
 const {
   chromium,
-} = require("C:/Users/yeyhc/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright");
+} = require("playwright");
 
-const PROJECT = "C:/Users/yeyhc/.dclaude/project/default/zzurvanaes";
+const PROJECT = require("path").join(__dirname, "..");
 const PYTHON = path.join(PROJECT, ".venv/Scripts/python.exe");
 const EDGE = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
 const PORT = 18097;

@@ -3,7 +3,7 @@
 /*
  * 多语言第 3 部分回归测试：API 错误码、语言协商、前端错误重渲染。
  * 使用临时数据库启动独立服务，不触碰正式数据。
- * 运行：I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\i18n-part3.cjs
+ * 运行：node tests\i18n-part3.cjs
  */
 
 const assert = require("node:assert/strict");
@@ -13,9 +13,9 @@ const path = require("node:path");
 const { spawn } = require("node:child_process");
 const {
   chromium,
-} = require("C:/Users/yeyhc/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright");
+} = require("playwright");
 
-const PROJECT = "C:/Users/yeyhc/.dclaude/project/default/zzurvanaes";
+const PROJECT = require("path").join(__dirname, "..");
 const PYTHON = path.join(PROJECT, ".venv/Scripts/python.exe");
 const EDGE = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
 const PORT = 18094;

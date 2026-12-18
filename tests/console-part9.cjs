@@ -4,7 +4,7 @@
  * 第九轮控制台增强回归：标准输入、input() 执行、输出复制/导出、空输入提示、
  * 五语文案、移动端布局与静态资源。
  * 使用临时数据库启动独立服务，不触碰正式数据。
- * 运行：I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\console-part9.cjs
+ * 运行：node tests\console-part9.cjs
  */
 
 const assert = require("node:assert/strict");
@@ -14,9 +14,9 @@ const path = require("node:path");
 const { spawn } = require("node:child_process");
 const {
   chromium,
-} = require("C:/Users/yeyhc/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright");
+} = require("playwright");
 
-const PROJECT = "C:/Users/yeyhc/.dclaude/project/default/zzurvanaes";
+const PROJECT = require("path").join(__dirname, "..");
 const PYTHON = path.join(PROJECT, ".venv/Scripts/python.exe");
 const EDGE = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
 const PORT = 18111;

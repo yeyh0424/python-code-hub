@@ -464,15 +464,15 @@ powershell -ExecutionPolicy Bypass -File .\run.ps1
 .\.venv\Scripts\python.exe manage.py seed-library
 ```
 
-生产环境的凭据文件为 `C:\Users\yeyhc\.dclaude\project\default\zzurvanaes\data\admin-credentials.txt`，保存密码后请删除。升级旧数据库前建议先复制 `data\zzurvanaes.db` 或使用后台「数据库 → 创建备份」。
+生产环境的凭据文件为 `data\admin-credentials.txt`，保存密码后请删除。升级旧数据库前建议先复制 `data\zzurvanaes.db` 或使用后台「数据库 → 创建备份」。
 
 ## 开机自启
 
 Windows 登录后自动启动 FastAPI 与 cloudflared，无需管理员权限：
 
-- 启动项：`C:\Users\yeyhc\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\Zzurvanaes Site.vbs`
-- 守护脚本：`C:\Users\yeyhc\.dclaude\project\default\zzurvanaes\supervisor.ps1`
-- 日志目录：`C:\Users\yeyhc\.dclaude\project\default\zzurvanaes\logs`
+- 启动项：`%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\Zzurvanaes Site.vbs`
+- 守护脚本：`supervisor.ps1`
+- 日志目录：`logs`
 
 `supervisor.ps1` 会保持一个后台实例，服务器或 Tunnel 退出后自动重启；日志分别在 `supervisor.log`、`server.err.log`、`cloudflared.err.log`。
 
@@ -480,7 +480,7 @@ Windows 登录后自动启动 FastAPI 与 cloudflared，无需管理员权限：
 
 - Tunnel 名称：`zzurvanaes`
 - Tunnel ID：`63f56d27-94a3-42e1-b057-8c59af6b7a34`
-- 配置：`C:\Users\yeyhc\.cloudflared\config.yml`
+- 配置：`%USERPROFILE%\.cloudflared\config.yml`
 - 本地源站：`http://127.0.0.1:8080`
 - 当前状态：Tunnel 运行中，已注册 4 条 Cloudflare 连接，`@` 与 `www` 的代理 CNAME 均指向该 Tunnel。
 
@@ -499,44 +499,44 @@ Windows 登录后自动启动 FastAPI 与 cloudflared，无需管理员权限：
 
 ### Cloudflare 建站脚本（已完成，保留备查）
 
-`C:\Users\yeyhc\.dclaude\project\default\zzurvanaes\setup_cloudflare_zone.ps1` 可查询/创建 Zone、清理冲突记录、创建 `@` 与 `www` 的 Tunnel 代理 CNAME，并尝试开启 Always Use HTTPS。
+`setup_cloudflare_zone.ps1` 可查询/创建 Zone、清理冲突记录、创建 `@` 与 `www` 的 Tunnel 代理 CNAME，并尝试开启 Always Use HTTPS。
 
-临时 API Token 保存在 `C:\Users\yeyhc\.cloudflared\zzurvanaes-token.txt`（脚本不会打印 Token）。该 Token 可以读取 Zone 和编辑 DNS，但读取/修改 Zone Settings 返回 403。如果后续不再需要自动管理 DNS，建议在 Cloudflare 面板 My Profile → API Tokens 中撤销，并删除该文件；不要把它提交到代码仓库。
+临时 API Token 保存在 `%USERPROFILE%\.cloudflared\zzurvanaes-token.txt`（脚本不会打印 Token）。该 Token 可以读取 Zone 和编辑 DNS，但读取/修改 Zone Settings 返回 403。如果后续不再需要自动管理 DNS，建议在 Cloudflare 面板 My Profile → API Tokens 中撤销，并删除该文件；不要把它提交到代码仓库。
 
-注意：当前 `C:\Users\yeyhc\.cloudflared\cert.pem` 的 `zoneID` 属于 `zurichconsult.info`，不要用它执行 `cloudflared tunnel route dns zzurvanaes zzurvanaes.info`，否则会在 `zurichconsult.info` 下创建错误的子域名记录。创建新站点的 DNS 记录请使用 Cloudflare 面板，或单独提供具有 `zzurvanaes.info` Zone.DNS 权限的 API Token。
+注意：当前 `%USERPROFILE%\.cloudflared\cert.pem` 的 `zoneID` 属于 `zurichconsult.info`，不要用它执行 `cloudflared tunnel route dns zzurvanaes zzurvanaes.info`，否则会在 `zurichconsult.info` 下创建错误的子域名记录。创建新站点的 DNS 记录请使用 Cloudflare 面板，或单独提供具有 `zzurvanaes.info` Zone.DNS 权限的 API Token。
 
 ## 自动化测试
 
-在项目目录执行（测试脚本使用本机 Node 与无头 Edge）：
+在项目目录执行（测试脚本使用本机 Node 与无头 Edge；浏览器自动化依赖 Playwright，先 `npm i -D playwright` 并 `npx playwright install msedge`）：
 
 ```powershell
-I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\editor-part1.cjs
-I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\polish-part2.cjs
-I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\polish-part3.cjs
-I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\community-part4.cjs
-I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\admin-part1.cjs
-I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\examples-part2.cjs
-I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\fonts-part3.cjs
-I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\modules-part4.cjs
-I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\library-round6.cjs
-I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\kernel-timeouts.cjs
-I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\profile-details-part7.cjs
-I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\editor-layout-part7.cjs
-I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\console-part9.cjs
-I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\history-part10.cjs
-I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\revisions-part11.cjs
-I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\round12.cjs
-I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\round13.cjs
-I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\history-live.cjs
-I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\authors-part5-api.cjs
-I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\authors-part5-ui.cjs
-I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\i18n-part1.cjs
-I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\i18n-part2.cjs
-I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\i18n-part3.cjs
-I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\i18n-locales.cjs
-I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\i18n-zh-tw.cjs
-I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\i18n-ja-es.cjs
-I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\i18n-live-smoke.cjs
+node tests\editor-part1.cjs
+node tests\polish-part2.cjs
+node tests\polish-part3.cjs
+node tests\community-part4.cjs
+node tests\admin-part1.cjs
+node tests\examples-part2.cjs
+node tests\fonts-part3.cjs
+node tests\modules-part4.cjs
+node tests\library-round6.cjs
+node tests\kernel-timeouts.cjs
+node tests\profile-details-part7.cjs
+node tests\editor-layout-part7.cjs
+node tests\console-part9.cjs
+node tests\history-part10.cjs
+node tests\revisions-part11.cjs
+node tests\round12.cjs
+node tests\round13.cjs
+node tests\history-live.cjs
+node tests\authors-part5-api.cjs
+node tests\authors-part5-ui.cjs
+node tests\i18n-part1.cjs
+node tests\i18n-part2.cjs
+node tests\i18n-part3.cjs
+node tests\i18n-locales.cjs
+node tests\i18n-zh-tw.cjs
+node tests\i18n-ja-es.cjs
+node tests\i18n-live-smoke.cjs
 ```
 
 - `editor-part1.cjs`：在临时数据库与独立端口上覆盖草稿自动保存/恢复/放弃、旧草稿迁移、示例模板与替换确认、复制/下载、`Ctrl+Enter` / `Ctrl+S` / `Ctrl+Shift+C`、保存后清理草稿与移动端工具栏布局。
@@ -573,7 +573,7 @@ I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\i18n-live-smoke.cjs
 - 27 项自动化回归全部通过：既有编辑器、主题/SEO、排序/账户、社区、管理员、官方示例、字体、180 模块、1000 段分级库、内核超时、作者/Fork、账户资料、编辑器布局、控制台、运行历史、版本历史、五语专项与上线烟测，加上第十三轮综合回归。其中 23 项使用临时数据库与独立端口（18093–18117）；`i18n-locales.cjs` 为纯静态校验，`i18n-part1.cjs`、`i18n-live-smoke.cjs` 与 `history-live.cjs` 覆盖本机 8080 与公网域名。另以无头 Edge 分别对本机与公网做第十三轮注册/字体专项烟测：25 选项 / 24 内置字体、Iosevka 持久化与重置、注册收益/显示名称/用户名可用性/密码强度/显示切换/390 px 均通过。
 - 五套语言包均为 789 个键，第十三轮新增 17 个注册页键与 10 个新增字体族键；`i18n-locales.cjs` 校验键集合、占位符、模板字符，以及 `translations/ja.json` / `es.json` 源文件与运行时文案完全一致；`i18n-zh-tw.cjs`、`i18n-ja-es.cjs` 均通过，180 个模块的 zh-TW / ja / es 简介无缺失。
 - 六个静态 HTML 与全部测试的缓存版本统一为 `20261126-round13`，`static/` 与 `tests/` 中不再包含上一版版本号。本机与公网首页、`app.js`、`style.css`、Worker 与分享页均引用新版本；`/api/public/snippets` 返回 `total=1006`，难度标签计数为 340 / 330 / 330，模块目录显示 180 个。
-- 生产变更前使用 SQLite 在线备份 API 创建 `C:\Users\yeyhc\.dclaude\project\default\zzurvanaes\data\backups\zzurvanaes-pre-round13-20261126-001915-532734.db`，大小 1028096 字节，`PRAGMA integrity_check` 为 `ok`（users 2、snippets 506、comments 0、favorites 0、sessions 2、snippet_revisions 0、feedback 0）。
+- 生产变更前使用 SQLite 在线备份 API 创建 `data\backups\zzurvanaes-pre-round13-20261126-001915-532734.db`，大小 1028096 字节，`PRAGMA integrity_check` 为 `ok`（users 2、snippets 506、comments 0、favorites 0、sessions 2、snippet_revisions 0、feedback 0）。
 - `manage.py seed-library` 首次扩展返回 `1000 total, 500 created, 0 updated, 500 unchanged`；再次执行返回 `0 created, 0 updated, 1000 unchanged`。生产库现有 1006 段公开代码（1000 段分级库 + 6 段官方精选），难度分布 340 / 330 / 330，`public_id` 与 `official_key` 均无重复，标题/简介/代码无空值，`PRAGMA integrity_check` 为 `ok`。
 - FastAPI 已由守护脚本重启：supervisor PID 3680 保持不变；旧 uvicorn 启动器 PID 46764、监听进程 PID 44196 已停止，新启动器 PID 42300、监听进程 PID 43856；原 cloudflared tunnel PID 6744 保持运行。`http://127.0.0.1:8080/api/health` 与公网 `/api/health` 均返回 200。
 - `i18n-live-smoke.cjs`、`history-live.cjs` 与 `i18n-part1.cjs` 通过：本机与公网首页、代码库、分享页、作者页、404、`robots.txt`、`sitemap.xml`、静态版本与编辑器资源正常；公网 `ja-JP` / `es-ES` 自动检测、180 个模块、1006 段公开代码与 390 px 布局正常。
@@ -584,7 +584,7 @@ I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\i18n-live-smoke.cjs
 - 26 项自动化回归全部通过：既有编辑器、主题/SEO、排序/账户、社区、管理员、官方示例、字体、150 模块、500 段分级库、内核超时、作者/Fork、账户资料、编辑器布局、控制台、运行历史、版本历史、五语专项与上线烟测，加上第十二轮综合回归。其中 22 项使用临时数据库与独立端口（18093–18114）；`i18n-locales.cjs` 为纯静态校验，`i18n-part1.cjs`、`i18n-live-smoke.cjs` 与 `history-live.cjs` 覆盖本机 8080 与公网域名。
 - 五套语言包均为 762 个键，第十二轮新增 73 个用户反馈、自定义字体与快捷键键；`i18n-locales.cjs` 校验键集合、占位符、模板字符，以及 `translations/ja.json` / `es.json` 源文件与运行时文案完全一致；`i18n-zh-tw.cjs`、`i18n-ja-es.cjs` 均通过。
 - 六个静态 HTML 与全部测试的缓存版本统一为 `20261125-round12`，`static/` 与 `tests/` 中不再包含上一版版本号。公网首页显示「意見回饋」「字型」「快捷鍵」与 `Ctrl+↵` 运行角标，`/api/public/snippets` 返回 `total=506`。
-- 生产变更前使用 SQLite 在线备份 API 创建 `C:\Users\yeyhc\.dclaude\project\default\zzurvanaes\data\backups\zzurvanaes-pre-round12-20261125-145916-240112-1b83f4.db`，大小 516096 字节，源库与备份的 `PRAGMA integrity_check` 均为 `ok`（users 2、snippets 206、comments 0、favorites 0、sessions 2、snippet_revisions 0；备份时尚无 `feedback` 表）。
+- 生产变更前使用 SQLite 在线备份 API 创建 `data\backups\zzurvanaes-pre-round12-20261125-145916-240112-1b83f4.db`，大小 516096 字节，源库与备份的 `PRAGMA integrity_check` 均为 `ok`（users 2、snippets 206、comments 0、favorites 0、sessions 2、snippet_revisions 0；备份时尚无 `feedback` 表）。
 - `manage.py seed-library` 首次写入第十二轮 300 段：`500 total, 300 created, 0 updated, 200 unchanged`；生产库现有 506 段公开代码，难度分布 170 / 165 / 165，`PRAGMA integrity_check` 为 `ok`。新增 `feedback` 表与 `idx_feedback_created`、`idx_feedback_status` 索引，初始 0 条。
 - FastAPI 已由守护脚本重启：supervisor PID 3680 保持不变；旧 uvicorn 启动器 PID 45880、监听进程 PID 45948 已停止，新启动器 PID 46764、监听进程 PID 44196；原 cloudflared tunnel PID 6744 保持运行。`http://127.0.0.1:8080/api/health` 与公网 `/api/health` 均返回 200；本地 `POST /api/feedback` 空内容返回 400，未登录 `GET /api/admin/feedback` 返回 401。
 - `i18n-live-smoke.cjs`、`history-live.cjs` 与 `i18n-part1.cjs` 通过：本机与公网首页、代码库、分享页、作者页、404、`robots.txt`、`sitemap.xml`、静态版本与编辑器资源正常；公网 `ja-JP` / `es-ES` 自动检测、150 个模块与 390 px 布局正常。
@@ -595,7 +595,7 @@ I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\i18n-live-smoke.cjs
 - 25 项自动化回归全部通过：既有编辑器、主题/SEO、排序/账户、社区、管理员、官方示例、字体、120 模块、200 段分级库、内核超时、作者/Fork、账户资料、编辑器布局、控制台、运行历史、五语专项与上线烟测，加上第十一轮版本历史回归。其中 21 项使用临时数据库与独立端口（18093–18113）；`i18n-locales.cjs` 为纯静态校验，`i18n-part1.cjs`、`i18n-live-smoke.cjs` 与 `history-live.cjs` 覆盖本机 8080 与公网域名。
 - 五套语言包均为 689 个键，第十一轮新增 20 个版本历史键与 `revision_not_found` API 错误；`i18n-locales.cjs` 校验键集合、占位符、模板字符，以及 `translations/ja.json` / `es.json` 源文件与运行时文案完全一致；`i18n-zh-tw.cjs`、`i18n-ja-es.cjs` 均通过。
 - 六个静态 HTML 与全部测试的缓存版本最终统一为 `20261125-revisions2`，`static/` 与 `tests/` 中不再包含上一版版本号。首次使用的 `revisions1` 查询 URL 在 Cloudflare 边缘取到了旧 `account.js`，因此改用全新的 `revisions2` URL，确认公网脚本包含展开状态保留逻辑。
-- 生产变更前使用 SQLite 在线备份 API 创建 `C:\Users\yeyhc\.dclaude\project\default\zzurvanaes\data\backups\zzurvanaes-pre-round11-20261124-202525-4555d6.db`，大小 507904 字节，`PRAGMA integrity_check` 为 `ok`（users 2、snippets 206、comments 0、favorites 0、sessions 2；备份时尚无 `snippet_revisions` 表）。
+- 生产变更前使用 SQLite 在线备份 API 创建 `data\backups\zzurvanaes-pre-round11-20261124-202525-4555d6.db`，大小 507904 字节，`PRAGMA integrity_check` 为 `ok`（users 2、snippets 206、comments 0、favorites 0、sessions 2；备份时尚无 `snippet_revisions` 表）。
 - 本部分新增数据库表 `snippet_revisions` 与索引 `idx_snippet_revisions_snippet`，FastAPI 已由守护脚本重启：supervisor PID 3680 保持不变，新 uvicorn 启动器 PID 45880、监听进程 PID 45948；原 cloudflared tunnel PID 6744 保持运行。`http://127.0.0.1:8080/api/health` 与公网 `/api/health` 均返回 200；生产库 `PRAGMA integrity_check` 为 `ok`，新表已创建且版本记录为 0。
 - `i18n-live-smoke.cjs` 与 `history-live.cjs` 通过。公网静态资源与 API 路由检查通过：首页包含版本历史对话框，`account.js` 与 `style.css` 为 `revisions2` 最新内容；未登录请求 `/api/snippets/1/revisions` 返回 `401 login_required`。
 
@@ -606,7 +606,7 @@ I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\i18n-live-smoke.cjs
 - 24 项自动化回归全部通过：既有编辑器、主题/SEO、排序/账户、社区、管理员、官方示例、字体、120 模块、200 段分级库、内核超时、作者/Fork、账户资料、编辑器布局、控制台、五语专项与上线烟测，加上第十轮运行历史回归与公网烟测。其中 20 项使用临时数据库与独立端口；`i18n-locales.cjs` 为纯静态校验，`i18n-part1.cjs`、`i18n-live-smoke.cjs` 与 `history-live.cjs` 覆盖本机 8080 与公网域名。
 - 五套语言包均为 669 个键，新增 26 个运行历史键；`i18n-locales.cjs` 校验键集合、占位符、模板字符，以及 `translations/ja.json` / `es.json` 源文件与运行时文案完全一致；`i18n-zh-tw.cjs`、`i18n-ja-es.cjs` 均通过。
 - 六个静态 HTML 与全部静态引用统一升级为 `20261124-history1`，`static/` 与 `tests/` 中不再包含上一版 `20261124-console1` 版本号。
-- 生产变更前使用 SQLite 在线备份 API 创建 `C:\Users\yeyhc\.dclaude\project\default\zzurvanaes\data\backups\zzurvanaes-pre-round10-20261124-091814-248148-303c54.db`，大小 507904 字节，`PRAGMA integrity_check` 为 `ok`（users 2、snippets 206、comments 0、favorites 0、sessions 2）。
+- 生产变更前使用 SQLite 在线备份 API 创建 `data\backups\zzurvanaes-pre-round10-20261124-091814-248148-303c54.db`，大小 507904 字节，`PRAGMA integrity_check` 为 `ok`（users 2、snippets 206、comments 0、favorites 0、sessions 2）。
 - 本部分只修改静态 HTML / JS / CSS、五语翻译源文件、测试与文档，无后端接口或数据库结构变更；FastAPI 无需重启，supervisor PID 3680、uvicorn 启动器 PID 40200、监听进程 PID 10632 与原 cloudflared tunnel PID 6744 均保持运行。`http://127.0.0.1:8080/api/health` 与公网 `/api/health` 均返回 200。
 - `i18n-live-smoke.cjs` 通过：本机与公网 HTML / JS / CSS 均引用 `20261124-history1`，编辑器新增「历史」按钮与对话框、标准输入/复制/导出控件、代码库、分享页、作者页、404、`robots.txt`、`sitemap.xml` 与五语烟测正常。
 
@@ -616,7 +616,7 @@ I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\i18n-live-smoke.cjs
 - 22 项自动化回归全部通过：既有编辑器、主题/SEO、排序/账户、社区、管理员、官方示例、字体、120 模块、内核超时、作者/Fork、账户资料、编辑器布局、五语专项与上线烟测，加上第九轮控制台回归。20 项使用临时数据库与独立端口，`i18n-part1.cjs` 与 `i18n-live-smoke.cjs` 覆盖本机 8080 与公网域名。
 - 五套语言包均为 643 个键，`i18n-locales.cjs` 校验键集合、占位符、模板字符，以及 `translations/ja.json` / `es.json` 源文件与运行时文案完全一致。
 - 6 个静态 HTML 与全部测试的缓存版本统一升级为 `20261124-console1`；`static/` 与 `tests/` 中不再包含上一版版本号。
-- 上线前使用 SQLite 在线备份 API 创建 `C:\Users\yeyhc\.dclaude\project\default\zzurvanaes\data\backups\zzurvanaes-pre-round9-20261124-090508-644561.db`，大小 507904 字节，`PRAGMA integrity_check` 为 `ok`（users 2、snippets 206、comments 0、favorites 0、sessions 2）。
+- 上线前使用 SQLite 在线备份 API 创建 `data\backups\zzurvanaes-pre-round9-20261124-090508-644561.db`，大小 507904 字节，`PRAGMA integrity_check` 为 `ok`（users 2、snippets 206、comments 0、favorites 0、sessions 2）。
 - 本部分只修改静态 HTML / JS / CSS、五语翻译源文件、测试与文档，无后端接口或数据库结构变更；FastAPI 无需重启，supervisor PID 3680、uvicorn 启动器 PID 40200 / 监听进程 PID 10632 与原 cloudflared tunnel PID 6744 均保持运行。`http://127.0.0.1:8080/api/health` 与公网 `/api/health` 均返回 200。
 - `i18n-live-smoke.cjs` 通过：本机与公网 HTML / JS / CSS 均引用 `20261124-console1`，编辑器新增控件、代码库、分享页、作者页、404、`robots.txt`、`sitemap.xml` 与五语烟测正常。
 - 公网新增控制台专项烟测通过：`https://zzurvanaes.info/` 打开「输入」对话框，填入 `Ada` / `42` 后运行 `input()` 示例，输出 `Hello, Ada! Next year you will be 43.`；运行结果可复制到剪贴板，浏览器控制台无错误。
@@ -625,7 +625,7 @@ I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\i18n-live-smoke.cjs
 
 - 6 个静态 HTML 与全部测试的缓存版本统一升级为 `20261124-i18n5`；`static/` 与 `tests/` 中不再包含上一版版本号。
 - 21 项自动化回归全部通过：编辑器、草稿与布局，主题/SEO/404，排序/标签/账户，评论/收藏，管理员，官方示例，字体，120 模块，内核超时，作者/Fork，账户详细资料，繁体中文、日本語/Español 专项，以及五语上线烟测。
-- 生产升级前使用 SQLite 在线备份 API 创建 `C:\Users\yeyhc\.dclaude\project\default\zzurvanaes\data\backups\zzurvanaes-pre-round8-20261124-083343-870e6f.db`，大小 507904 字节，`PRAGMA integrity_check` 为 `ok`（users 2、snippets 206、comments 0、favorites 0、sessions 2）；备份文件复检同样为 `ok`。
+- 生产升级前使用 SQLite 在线备份 API 创建 `data\backups\zzurvanaes-pre-round8-20261124-083343-870e6f.db`，大小 507904 字节，`PRAGMA integrity_check` 为 `ok`（users 2、snippets 206、comments 0、favorites 0、sessions 2）；备份文件复检同样为 `ok`。
 - FastAPI 已由守护脚本重启：supervisor PID 3680 保持不变，新 uvicorn 启动器 PID 40200、监听进程 PID 10632；原 cloudflared tunnel PID 6744 保持运行。`http://127.0.0.1:8080/api/health` 与公网 `/api/health` 均返回 200。
 - `i18n-live-smoke.cjs` 通过：本机与公网首页、代码库、分享页、作者页、404、`robots.txt`、`sitemap.xml`、静态版本与编辑器资源正常；本机与公网五种语言的 API 错误、代码库计数与无效分享页文案正确。
 - 公网 `ja-JP` 与 `es-ES` 自动检测通过：五按钮切换、日语/西语标题与启动模板、`og:locale`、120 个模块及 numpy 简介、390px 无横向溢出均正确，浏览器控制台无错误。
@@ -651,7 +651,7 @@ I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\i18n-live-smoke.cjs
 - 本地 17 项自动化回归全部通过：账户详细资料、编辑器分栏/状态栏/换行/专注模式、200 段分级库、120 个模块、内核超时、管理员、社区、作者、字体、多语言与视觉体验；`profile-details-part7.cjs` 使用端口 18107，`editor-layout-part7.cjs` 使用端口 18108，其余使用 18093–18106。
 - `library-round6.cjs` 已更新为 200 段分级库 / 206 段公开代码 / 70-65-65 难度分布并通过；`modules-part4.cjs` 已更新为 120 个模块 / 11 个分类并通过；`kernel-timeouts.cjs` 已更新为「已加载 1 / 120」并通过。
 - `i18n-live-smoke.cjs` 通过；另执行公网专项烟测，验证 206 段公开代码（简单 70、中等 65、复杂 65）、120 个模块与 11 个分类、分类/搜索筛选、编辑器分栏与专注模式、高级示例分享页、作者主页、sitemap、静态版本及无浏览器控制台错误。
-- 生产写入前已使用 SQLite 在线备份 API 创建 `C:\Users\yeyhc\.dclaude\project\default\zzurvanaes\data\backups\zzurvanaes-pre-round7-20261124-071848-e1c278.db`，大小 401408 字节，`PRAGMA integrity_check` 为 `ok`（users 2、snippets 156、comments 0、favorites 0、sessions 2）。
+- 生产写入前已使用 SQLite 在线备份 API 创建 `data\backups\zzurvanaes-pre-round7-20261124-071848-e1c278.db`，大小 401408 字节，`PRAGMA integrity_check` 为 `ok`（users 2、snippets 156、comments 0、favorites 0、sessions 2）。
 - 生产 `seed-library` 首次返回 `50 created, 0 updated, 150 unchanged`，再次执行返回 `0 created, 0 updated, 200 unchanged`；`seed-examples` 返回 `0 created, 0 updated, 6 unchanged`。数据库完整性为 `ok`，公开代码 206 段（200 段分级库 + 6 段原有官方精选），难度 70/65/65，206 个公开 ID 全部唯一，标题/简介/代码无空值。
 - 生产服务已由守护脚本重启：新 supervisor PID 3680，uvicorn 启动器 PID 16764、监听进程 PID 14272；`http://127.0.0.1:8080/api/health` 返回 200，原 cloudflared tunnel 进程 PID 6744 保持运行。
 - 本机与公网首页、代码库、作者主页、分享页、404、`robots.txt`、`sitemap.xml` 均正常；当轮的 6 个静态 HTML 使用该轮版本号，后续轮次已继续更新，当前版本见「静态资源缓存」。

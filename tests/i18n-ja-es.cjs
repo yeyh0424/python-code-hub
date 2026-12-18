@@ -4,7 +4,7 @@
  * 日本語・Español 回帰テスト：自動検出、手動切替、保存、API/SEO、
  * エディター素材、180 モジュール説明、共有/作者/404 と 390px レイアウト。
  * 一時データベースと独立ポートを使用し、正式データには触れない。
- * 実行：I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\i18n-ja-es.cjs
+ * 実行：node tests\i18n-ja-es.cjs
  */
 
 const assert = require("node:assert/strict");
@@ -14,9 +14,9 @@ const path = require("node:path");
 const { spawn } = require("node:child_process");
 const {
   chromium,
-} = require("C:/Users/yeyhc/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright");
+} = require("playwright");
 
-const PROJECT = "C:/Users/yeyhc/.dclaude/project/default/zzurvanaes";
+const PROJECT = require("path").join(__dirname, "..");
 const PYTHON = path.join(PROJECT, ".venv/Scripts/python.exe");
 const EDGE = "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
 const PORT = 18110;

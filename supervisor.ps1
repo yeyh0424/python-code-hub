@@ -1,9 +1,9 @@
 $ErrorActionPreference = 'Stop'
 
-$Project = 'C:\Users\yeyhc\.dclaude\project\default\zzurvanaes'
+$Project = $PSScriptRoot
 $Python = Join-Path $Project '.venv\Scripts\python.exe'
-$Cloudflared = 'C:\Users\yeyhc\.cloudflared\cloudflared.exe'
-$CloudflaredConfig = 'C:\Users\yeyhc\.cloudflared\config.yml'
+$Cloudflared = Join-Path $env:USERPROFILE '.cloudflared\cloudflared.exe'
+$CloudflaredConfig = Join-Path $env:USERPROFILE '.cloudflared\config.yml'
 $LogDir = Join-Path $Project 'logs'
 $null = New-Item -ItemType Directory -Force -Path $LogDir
 

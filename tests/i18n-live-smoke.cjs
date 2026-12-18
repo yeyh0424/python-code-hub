@@ -2,13 +2,13 @@
 
 /*
  * 多语言上线烟测：检查本机 8080 与公网域名的动态文案。
- * 运行：I:\SurveyStudio\runtime\node.exe zzurvanaes\tests\i18n-live-smoke.cjs
+ * 运行：node tests\i18n-live-smoke.cjs
  */
 
 const assert = require("node:assert/strict");
 const {
   chromium,
-} = require("C:/Users/yeyhc/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright");
+} = require("playwright");
 
 const LOCAL = "http://127.0.0.1:8080";
 const PUBLIC = "https://zzurvanaes.info";

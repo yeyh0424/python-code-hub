@@ -1,7 +1,7 @@
 "use strict";
 const fs = require("node:fs");
 const path = require("node:path");
-const root = "C:/Users/yeyhc/.dclaude/project/default/zzurvanaes";
+const root = require("path").join(__dirname, "..");
 const file = path.join(root, "static/js/modules.js");
 let source = fs.readFileSync(file, "utf8");
 const ja = JSON.parse(fs.readFileSync(path.join(root, "translations/ja.json"), "utf8")).modules;
